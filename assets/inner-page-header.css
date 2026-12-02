@@ -1,0 +1,22 @@
+/* Shared gradient banner dimensions, matched to About us and Services. */
+body .hero.individual-hero .hero-shell {
+  height: clamp(16rem, 27vw, 22rem);
+  min-height: 0;
+  padding-top: calc(var(--header) + 2rem);
+  padding-bottom: 2rem;
+}
+@media (max-width: 700px) {
+  body .hero.individual-hero .hero-shell {
+    height: 14rem;
+    padding-top: calc(var(--header) + 1.5rem);
+    padding-bottom: 1.5rem;
+  }
+}
+
+/* One consistent rule beneath every inner-page title banner. */
+body .hero.individual-hero {
+  border-bottom: 1px solid #dededb;
+}
+body .hero.individual-hero + section {
+  border-top: 0;
+}

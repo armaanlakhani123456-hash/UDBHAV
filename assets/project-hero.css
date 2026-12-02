@@ -1,0 +1,40 @@
+/* Single source of truth for all case-study cover frames. */
+body.paycheck-case .paycheck-opening-art.supplied-cover {
+  position:relative;
+  display:block!important;
+  width:100%!important;
+  height:clamp(210px,28vw,380px)!important;
+  min-height:0!important;
+  max-height:380px!important;
+  aspect-ratio:auto!important;
+  padding:0!important;
+  overflow:hidden;
+  border-radius:24px;
+}
+body.paycheck-case .paycheck-opening-art.supplied-cover>img {
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  min-height:0!important;
+  max-height:none!important;
+  aspect-ratio:auto!important;
+  object-fit:cover!important;
+  object-position:center!important;
+}
+@media(max-width:700px){
+  body.paycheck-case .paycheck-opening-art.supplied-cover {
+    height:auto!important;
+    aspect-ratio:16/9!important;
+    border-radius:16px;
+  }
+  body.paycheck-case .paycheck-opening-art.supplied-cover>img {
+    position:absolute;
+    inset:0;
+  }
+}
+
+/* FOUNDRIZZ’s taller artwork needs its full canvas visible. */
+body.foundrizz-case .paycheck-opening-art.supplied-cover>img {
+  object-fit:contain!important;
+  background:#000!important;
+}

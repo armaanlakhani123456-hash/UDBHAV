@@ -1,0 +1,14 @@
+Website enquiries — activation
+
+The form posts to /api/enquiry, a Vercel Node function. It sends the questionnaire to team@udbhav.co with the visitor’s email as Reply-To. It does not store questionnaire answers in the browser or Supabase.
+
+Before launch:
+1. Verify a sending domain in Resend.
+2. Add RESEND_API_KEY to Vercel’s server environment variables.
+3. Add ENQUIRY_FROM using an authorised sender on that verified domain.
+4. Redeploy on Vercel and test receipt in team@udbhav.co, including Reply-To.
+5. Configure Vercel firewall rate limiting for POST /api/enquiry before public launch.
+
+Do not put the API key into HTML, browser JavaScript, or Git. The plain Python local preview cannot execute Vercel functions. Until configured, failed submissions retain answers and offer the direct email link; no success message is shown.
+
+Resend reference: https://resend.com/docs/api-reference/emails/send-email

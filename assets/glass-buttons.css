@@ -1,0 +1,118 @@
+/* Shared frosted controls. Existing blue/white states retain their contrast. */
+:root{--button-glass-blur:14px;--button-glass-radius:12px;--button-glass-edge:rgba(1,14,128,.18)}
+button,.glass-action,[role="button"],.plan-duration label,.plan-term-option{
+  -webkit-backdrop-filter:blur(var(--button-glass-blur)) saturate(135%);
+  backdrop-filter:blur(var(--button-glass-blur)) saturate(135%);
+  background-image:linear-gradient(135deg,rgba(255,255,255,.28),rgba(255,255,255,.05) 55%,rgba(1,14,128,.035));
+  border:1px solid var(--button-glass-edge);
+  border-radius:var(--button-glass-radius);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.48),0 3px 12px rgba(1,14,128,.045);
+  transition:background-color 180ms ease,box-shadow 180ms ease,border-color 180ms ease;
+}
+.glass-action{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:.7rem 1.1rem;text-decoration:none}
+button:not(.enquiry-submit):not([aria-pressed="true"]):not(.menu-toggle){background-color:rgba(255,255,255,.62)}
+.benefit-trigger,.expertise-trigger{padding:.65rem .75rem;width:100%;text-align:left}
+.menu-toggle{padding:10px;background-color:rgba(255,255,255,.10);border-color:rgba(255,255,255,.35);min-width:44px;min-height:44px}
+.hero-reshape{padding:.6rem .85rem;background-color:rgba(255,255,255,.65)}
+.header .contact-link{color:white;background-color:rgba(255,255,255,.10);border-color:rgba(255,255,255,.35)}
+button:focus-visible,.glass-action:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+@media(hover:hover){button:hover,.glass-action:hover{box-shadow:inset 0 1px 0 rgba(255,255,255,.65),0 5px 18px rgba(1,14,128,.10);border-color:rgba(1,14,128,.4)}}
+button:disabled{opacity:.55;cursor:wait}
+@media(prefers-reduced-motion:reduce){button,.glass-action{transition:none}}
+@media(max-width:700px){.header .contact-link.glass-action{display:none}}
+
+/* Rounded primary action: blue glass with a legible white label. */
+.contact-redesigned .enquiry-submit {
+  border-radius:999px;
+  background:linear-gradient(140deg,rgba(255,255,255,.19),rgba(255,255,255,.025) 65%),rgba(1,14,128,.94);
+  color:#fff;border:1px solid rgba(1,14,128,.35);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.38),0 4px 16px rgba(1,14,128,.12);
+  padding:1rem 2rem;min-height:54px;
+}
+.contact-redesigned .enquiry-submit:hover {
+  background-color:#010e80;color:#fff;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 6px 20px rgba(1,14,128,.18);
+}
+.contact-redesigned .enquiry-field :is(input:not([type=checkbox]),textarea) {
+  border-color:rgba(1,14,128,.17);border-radius:12px;background:rgba(1,14,128,.025);
+}
+.contact-redesigned .enquiry-field select {
+  appearance:none;-webkit-appearance:none;cursor:pointer;
+  border:1px solid rgba(1,14,128,.22);border-radius:14px;
+  background-color:#f5f6fc;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20'%3E%3Cpath d='m5 7.5 5 5 5-5' fill='none' stroke='%23010E80' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-position:right 16px center;background-repeat:no-repeat;
+  color:#010e80;padding:15px 46px 15px 16px;min-height:54px;font:inherit;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9);
+}
+.contact-redesigned .enquiry-field select:hover{border-color:rgba(1,14,128,.5)}
+.contact-redesigned .enquiry-field :is(select,input,textarea):focus-visible {
+  outline:2px solid #010e80;outline-offset:3px;border-color:#010e80;
+}
+.contact-redesigned .enquiry-field select option{background:#fff;color:#010e80;padding:12px}
+/* Supporting browsers also theme the expanded native picker. */
+@supports (appearance:base-select) {
+  .contact-redesigned .enquiry-field select,
+  .contact-redesigned .enquiry-field select::picker(select){appearance:base-select}
+  .contact-redesigned .enquiry-field select{background-image:none;padding-right:16px}
+  .contact-redesigned .enquiry-field select::picker-icon{color:#010e80}
+  .contact-redesigned .enquiry-field select::picker(select){
+    border:1px solid rgba(1,14,128,.2);border-radius:14px;background:#f5f6fc;
+    padding:6px;box-shadow:0 12px 32px rgba(1,14,128,.12);
+  }
+  .contact-redesigned .enquiry-field select option{border-radius:8px;background:transparent}
+  .contact-redesigned .enquiry-field select option:hover,
+  .contact-redesigned .enquiry-field select option:checked{background:#010e80;color:white}
+}
+
+/* Keep the hamburger as a simple pair of lines, without a glass surface. */
+.header .menu-toggle,.header .menu-toggle:hover,.header .menu-toggle:active {
+  background:transparent!important;border:0!important;box-shadow:none!important;
+  backdrop-filter:none!important;-webkit-backdrop-filter:none!important;border-radius:0;
+}
+.enquiry-questionnaire {
+  grid-column:1/-1;min-width:0;margin:12px 0 0;padding:24px;
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;
+  border:1px solid rgba(1,14,128,.17);border-radius:20px;
+  background:linear-gradient(145deg,rgba(1,14,128,.055),rgba(1,14,128,.012));
+}
+.enquiry-questionnaire legend {
+  padding:0 10px;color:#010e80;font:400 clamp(1.4rem,2.4vw,2rem)/1.15 var(--font);
+  letter-spacing:-.035em;
+}
+.enquiry-questionnaire .questionnaire-intro {
+  grid-column:1/-1;margin:0;color:#505475;font-size:.9375rem;line-height:1.55;
+}
+.contact-redesigned .enquiry-questionnaire .enquiry-field label {
+  color:#010e80;font-size:.9375rem;line-height:1.5;font-weight:400;
+}
+.contact-redesigned .enquiry-questionnaire .enquiry-field textarea {
+  background:rgba(255,255,255,.8);border:1px solid rgba(1,14,128,.22);
+  border-radius:14px;box-shadow:inset 0 1px 0 white;
+  min-height:128px;padding:16px;color:#0a0a0a;font:inherit;line-height:1.55;
+}
+.contact-redesigned .enquiry-questionnaire .enquiry-field textarea:hover{border-color:rgba(1,14,128,.45)}
+@media(max-width:700px){
+  .enquiry-questionnaire{padding:20px 16px;grid-template-columns:1fr;gap:20px;border-radius:18px}
+}
+
+.contact-redesigned .enquiry-services {
+  min-width:0;padding:20px;margin:8px 0;
+  border:1px solid rgba(1,14,128,.17);border-radius:20px;
+  background:linear-gradient(145deg,rgba(1,14,128,.045),rgba(1,14,128,.01));
+}
+.contact-redesigned .enquiry-services legend {
+  padding:0 8px;color:#010e80;font:400 1.1rem/1.4 var(--font);letter-spacing:-.02em;
+}
+.contact-redesigned .enquiry-services legend span{color:#6b6b6b;font-size:.8125rem}
+.contact-redesigned .enquiry-options{gap:10px}
+.contact-redesigned .enquiry-choice {
+  display:flex;align-items:center;gap:10px;min-height:48px;padding:12px;
+  border:1px solid rgba(1,14,128,.15);border-radius:12px;
+  background:rgba(255,255,255,.75);color:#010e80;cursor:pointer;
+}
+.contact-redesigned .enquiry-choice:has(input:checked){background:#010e80;color:#fff;border-color:#010e80}
+.contact-redesigned .enquiry-choice input[type=checkbox]{accent-color:#010e80;width:17px;height:17px;flex:0 0 17px;margin:0}
+.contact-redesigned .enquiry-choice:has(input:checked) input{accent-color:white}
+.contact-redesigned .enquiry-choice:has(input:focus-visible){outline:2px solid #010e80;outline-offset:3px}
+@media(max-width:700px){.contact-redesigned .enquiry-services{padding:16px;border-radius:18px}}

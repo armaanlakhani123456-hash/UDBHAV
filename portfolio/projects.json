@@ -1,0 +1,79 @@
+[
+  {
+    "slug": "paycheck",
+    "name": "Paycheck",
+    "services": [
+      "branding",
+      "websites-ecommerce"
+    ],
+    "tags": [
+      "Branding",
+      "Web Development",
+      "Business Partner"
+    ],
+    "status": "Branding delivered; website in progress",
+    "cover": "paycheck/card-cover.png",
+    "relationship": "Business Partner: ownership-linked business; not an agency service"
+  },
+  {
+    "slug": "jay-ell-productions",
+    "name": "Jay Ell Productions",
+    "tags": [
+      "Web Development"
+    ],
+    "services": [
+      "websites-ecommerce"
+    ],
+    "cover": "jay-ell-productions/cover.png",
+    "logoCredit": "Client-supplied"
+  },
+  {
+    "slug": "hausse",
+    "name": "Hausse",
+    "tags": [
+      "Branding",
+      "Web Development"
+    ],
+    "services": [
+      "branding",
+      "websites-ecommerce"
+    ],
+    "cover": "hausse/cover.png",
+    "relationship": "Client project"
+  },
+  {
+    "slug": "foundrizz",
+    "name": "FOUNDRIZZ",
+    "tags": [
+      "Web Development",
+      "Brand guidance",
+      "Market research"
+    ],
+    "services": [
+      "websites-ecommerce"
+    ],
+    "cover": "foundrizz/main-cover.png"
+  },
+  {
+    "slug": "ambrosia-pharmaceuticals",
+    "name": "Ambrosia Pharmaceuticals",
+    "tags": [
+      "Web Development"
+    ],
+    "services": [
+      "websites-ecommerce"
+    ],
+    "cover": "ambrosia/cover.png"
+  },
+  {
+    "slug": "global-expo-summit",
+    "name": "Global Expo Summit",
+    "tags": [
+      "Web Development"
+    ],
+    "services": [
+      "websites-ecommerce"
+    ],
+    "cover": "global-expo-summit/cover.png"
+  }
+]
