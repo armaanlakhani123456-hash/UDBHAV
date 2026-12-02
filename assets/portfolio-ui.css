@@ -1,0 +1,12 @@
+/* Shared portfolio page chrome and icons. */
+body.paycheck-case .hero.individual-hero{background:linear-gradient(180deg,#010e80 0%,#010e80 30%,#fff 100%)}
+.project-arrow{display:inline-block;flex:0 0 auto;width:18px;height:18px;vertical-align:middle;pointer-events:none}
+.arrow-left{transform:rotate(180deg)}
+.portfolio-index .portfolio-view:after{content:none!important}
+.portfolio-view,.paycheck-opening-top>a,.website-chapter .glass-action,.hausse-reference{display:inline-flex;align-items:center;gap:.65rem}
+.project-pagination>h2{font-size:clamp(1.8rem,3vw,2.5rem);line-height:1.1;font-weight:400;letter-spacing:-.04em;margin:0 0 1.5rem}
+.project-pagination-links{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #dededb;padding-top:1rem;gap:1rem}
+.project-pagination-links a{display:inline-flex;align-items:center;gap:.75rem;color:#010e80;min-height:48px;font-size:1rem}
+.project-pagination .project-all-work{display:inline-flex;align-items:center;min-height:44px;font-size:.8125rem;color:#6b6b6b;margin-top:1rem;border-bottom:1px solid #ddd}
+.project-pagination a:focus-visible{outline:2px solid #010e80;outline-offset:4px}
+@media(max-width:700px){.project-pagination>h2{margin-bottom:1rem}.project-pagination-links{width:100%}.project-pagination-links a{font-size:.9375rem}}
