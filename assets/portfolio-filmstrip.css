@@ -1,0 +1,23 @@
+.portfolio-filmstrip{background:white;color:#010e80;padding:2.5rem var(--margin) 0}
+.filmstrip-head{display:flex;justify-content:space-between;align-items:center;gap:1.5rem;margin-bottom:1.5rem}
+.filmstrip-head h2{font-size:clamp(2rem,3.5vw,3.5rem);font-weight:400;letter-spacing:-.045em;line-height:1.1;margin:0}
+.filmstrip-controls{display:flex;gap:.5rem}
+.filmstrip-controls button{width:44px;height:44px;min-width:44px;display:grid;place-items:center;border-radius:50%;padding:0;color:#010e80}
+.filmstrip-window{overflow-x:auto;overflow-y:hidden;background:#010e80;border-radius:22px;scrollbar-width:none;overscroll-behavior-x:contain}
+.filmstrip-window::-webkit-scrollbar{display:none}
+.filmstrip-track{display:flex;gap:10px;padding:20px;min-width:100%;height:390px}
+.filmstrip-panel{position:relative;flex:1 0 70px;min-width:0;border-radius:12px;overflow:hidden;background:#040a39;color:white;transition:flex-grow 700ms cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;isolation:isolate}
+.filmstrip-panel.is-active{flex-grow:5}
+.filmstrip-index{display:block;height:40px;padding:12px 14px;font-size:.6875rem;opacity:.7}
+.filmstrip-image{flex:1;min-height:0;position:relative;overflow:hidden;background:#000}
+.filmstrip-image img{position:absolute;width:100%;height:100%;object-fit:cover;object-position:center;transition:scale 900ms cubic-bezier(.2,.8,.2,1);scale:1.05}
+.filmstrip-panel.is-active .filmstrip-image img{scale:1}
+.filmstrip-caption{position:absolute;bottom:0;left:0;right:0;padding:3rem 1rem 1rem;display:flex;align-items:flex-end;justify-content:space-between;gap:.5rem;background:linear-gradient(transparent,rgba(0,0,0,.85));opacity:0;translate:0 6px;transition:opacity 300ms,translate 400ms;pointer-events:none}
+.filmstrip-caption>span{font-size:clamp(1rem,1.6vw,1.5rem);line-height:1.15;letter-spacing:-.025em;min-width:0}
+.filmstrip-caption svg{flex:0 0 20px}
+.filmstrip-panel.is-active .filmstrip-caption{opacity:1;translate:0 0;transition-delay:160ms}
+.filmstrip-panel:focus-visible{outline:2px solid white;outline-offset:-4px}
+.filmstrip-controls button:focus-visible{outline:2px solid #010e80;outline-offset:3px}
+.filmstrip-current{font-size:.8125rem;color:#6b6b6b;margin:.85rem 0 0;min-height:1.5em}
+@media(max-width:700px){.portfolio-filmstrip{padding-top:1.75rem}.filmstrip-head{gap:1rem}.filmstrip-head h2{font-size:2rem}.filmstrip-controls{gap:.3rem}.filmstrip-controls button{width:38px;height:44px;min-width:38px}.filmstrip-track{height:290px;min-width:620px;padding:14px;gap:8px}.filmstrip-panel{flex-basis:44px}.filmstrip-panel.is-active{flex-grow:6}.filmstrip-index{padding:10px;font-size:.625rem;height:32px}.filmstrip-caption{padding:3rem .8rem .8rem}.filmstrip-caption>span{font-size:1rem}.filmstrip-window{border-radius:18px}}
+@media(prefers-reduced-motion:reduce){.filmstrip-panel,.filmstrip-image img,.filmstrip-caption{transition:none!important}.filmstrip-caption{translate:none}}
