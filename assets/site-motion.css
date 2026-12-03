@@ -1,0 +1,21 @@
+/* Motion remains progressive enhancement: no script means fully visible content. */
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+.motion-awaiting{opacity:0;translate:0 20px}
+.motion-revealed{opacity:1;translate:0 0;transition:opacity 650ms ease,translate 700ms cubic-bezier(.2,.75,.2,1);transition-delay:var(--motion-delay,0ms)}
+.site-scroll-progress{position:fixed;top:0;left:0;width:100%;height:2px;z-index:100;pointer-events:none;background:#fff;mix-blend-mode:difference;transform:scaleX(var(--page-progress,0));transform-origin:left;will-change:transform}
+.motion-pressable{transition:scale 150ms ease}
+.motion-pressable:active{scale:.97}
+.header .desktop-nav a{position:relative}
+.header .desktop-nav a:after{content:'';position:absolute;left:0;right:0;bottom:3px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform 220ms ease}
+.header .desktop-nav a:hover:after,.header .desktop-nav a:focus-visible:after{transform:scaleX(1)}
+.portfolio-project .portfolio-view svg,.website-chapter a svg,.sky-hero-cta svg,.forward-link svg{transition:translate 200ms ease}
+@media(hover:hover){.portfolio-project:hover .portfolio-view svg,.website-chapter a:hover svg,.sky-hero-cta:hover svg,.forward-link:hover svg{translate:3px -2px}}
+body.home-refreshed .sky-hero-image img{animation:udbhav-cloud-drift 28s ease-in-out infinite alternate;animation-play-state:paused;transform-origin:center 70%;will-change:transform}
+body.home-refreshed .sky-hero[data-motion-visible=true] .sky-hero-image img{animation-play-state:running}
+body.motion-tab-hidden .sky-hero-image img{animation-play-state:paused!important}
+.sky-hero-scroll svg{animation:udbhav-scroll-nudge 2.8s ease-in-out infinite;animation-play-state:paused}
+.sky-hero[data-motion-visible=true] .sky-hero-scroll svg{animation-play-state:running}
+@keyframes udbhav-cloud-drift{from{transform:scale(1.015) translateX(-.4%)}to{transform:scale(1.065) translateX(.4%)}}
+@keyframes udbhav-scroll-nudge{0%,70%,100%{translate:0 0}82%{translate:0 4px}}
+@media(max-width:700px){.motion-awaiting{translate:0 12px}.motion-revealed{translate:0 0;transition-duration:450ms}.site-scroll-progress{height:2px}body.home-refreshed .sky-hero-image img{animation-duration:36s}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.motion-awaiting,.motion-revealed{opacity:1!important;translate:none!important;transition:none!important}.site-scroll-progress{display:none}.motion-pressable:active{scale:1}.sky-hero-image img,.sky-hero-scroll svg{animation:none!important;will-change:auto!important}.portfolio-project .portfolio-view svg,.website-chapter a svg,.sky-hero-cta svg,.forward-link svg,.header .desktop-nav a:after{transition:none!important;translate:none!important}}
