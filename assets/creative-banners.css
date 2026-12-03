@@ -1,0 +1,25 @@
+.connect-banner{background:#010e80;color:#fff;padding:3rem var(--margin);display:grid;grid-template-columns:1fr 1.1fr;gap:2rem;align-items:center;overflow:hidden}
+.connect-banner h2,.project-invitation h2{font-weight:400;font-size:clamp(2.3rem,4.5vw,4.8rem);letter-spacing:-.05em;line-height:1.02;margin:0}
+.connect-banner-response{font-size:1rem;line-height:1.5;margin:1.5rem 0 1rem;color:#e1e4ff;min-height:1.5em}
+.connect-banner-copy>a,.project-invitation-copy>a{display:inline-flex;gap:1rem;align-items:center;min-height:48px;font-size:.875rem;border-bottom:1px solid currentColor}
+.connect-banner-play{position:relative;height:240px;display:flex;align-items:center;justify-content:center;isolation:isolate}
+.connect-banner-lines{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:rgba(255,255,255,.3);stroke-width:1}
+.connect-live-line{stroke:#fff;stroke-dasharray:3 8}
+.connect-banner-controls{width:100%;display:flex;justify-content:space-around;gap:.75rem;position:relative;z-index:2}
+.connect-banner .connect-banner-controls button{border:1px solid #8189c4;background:#17258c!important;color:#fff!important;backdrop-filter:blur(12px);border-radius:999px;padding:.8rem 1.3rem;font-size:.875rem;min-height:48px;box-shadow:none;transition:background 180ms,color 180ms}
+.connect-banner .connect-banner-controls button[aria-pressed=true]{background:#fff!important;color:#010e80!important;border-color:#fff}
+.connect-banner-orbit{position:absolute;width:114px;height:114px;border:1px solid rgba(255,255,255,.25);border-radius:50%;left:calc(16.66% - 57px);transition:transform 380ms cubic-bezier(.2,.7,.2,1);pointer-events:none}
+.connect-banner button:focus-visible,.connect-banner a:focus-visible{outline:2px solid white;outline-offset:5px}
+.project-invitation{background:#f4f5fb;color:#010e80;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:3rem;padding:3rem var(--margin);overflow:hidden}
+.project-invitation-copy>p{font-size:.75rem;letter-spacing:.06em;margin:0 0 1rem}
+.project-invitation-copy>a{margin-top:1.5rem}
+.invitation-dots{position:relative;min-height:280px;background-image:radial-gradient(#010e8033 1px,transparent 1px);background-size:14px 14px;overflow:hidden;border-radius:20px}
+.invitation-dots>svg{display:block;width:100%;height:280px;stroke:#010e80;stroke-width:1;fill:#f4f5fb;position:relative;z-index:1;transition:transform 300ms ease}
+.invitation-dots>svg circle{fill:#010e80}
+.invitation-dot-focus{position:absolute;width:140px;height:140px;border:1px solid #010e8040;border-radius:50%;left:0;top:0;transform:translate(var(--spot-x,100px),var(--spot-y,60px));transition:transform 100ms linear;z-index:2;pointer-events:none}
+.project-invitation:focus-within .invitation-dots>svg{transform:rotate(5deg)}
+.project-invitation a:focus-visible{outline:2px solid #010e80;outline-offset:5px}
+@media(max-width:700px){.connect-banner{grid-template-columns:1fr;padding:2rem var(--margin);gap:.5rem}.connect-banner h2{font-size:2.6rem}.connect-banner-response{margin-top:1rem}.connect-banner-play{height:180px}.connect-banner-controls{gap:.35rem}.connect-banner .connect-banner-controls button{padding:.65rem .85rem;font-size:.8125rem}.connect-banner-orbit{width:94px;height:94px;left:calc(16.66% - 47px)}.project-invitation{grid-template-columns:1fr;padding:2rem var(--margin);gap:1.5rem}.project-invitation-copy{grid-row:1}.invitation-dots,.invitation-dots>svg{height:200px;min-height:200px}.project-invitation h2{font-size:2.6rem}}
+@media(prefers-reduced-motion:reduce){.connect-banner-orbit,.invitation-dots>svg,.invitation-dot-focus{transition:none!important;transform:none!important}}
+body.home-refreshed .connect-banner .connect-banner-controls button{opacity:1!important;background:#17258c!important;color:#fff!important;background-image:none!important;transition:none}
+body.home-refreshed .connect-banner .connect-banner-controls button[aria-pressed="true"]{background:#fff!important;color:#010e80!important}
