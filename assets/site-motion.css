@@ -19,3 +19,13 @@ body.motion-tab-hidden .sky-hero-image img{animation-play-state:paused!important
 @keyframes udbhav-scroll-nudge{0%,70%,100%{translate:0 0}82%{translate:0 4px}}
 @media(max-width:700px){.motion-awaiting{translate:0 12px}.motion-revealed{translate:0 0;transition-duration:450ms}.site-scroll-progress{height:2px}body.home-refreshed .sky-hero-image img{animation-duration:36s}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.motion-awaiting,.motion-revealed{opacity:1!important;translate:none!important;transition:none!important}.site-scroll-progress{display:none}.motion-pressable:active{scale:1}.sky-hero-image img,.sky-hero-scroll svg{animation:none!important;will-change:auto!important}.portfolio-project .portfolio-view svg,.website-chapter a svg,.sky-hero-cta svg,.forward-link svg,.header .desktop-nav a:after{transition:none!important;translate:none!important}}
+
+/* Keep navigation static and give the hero a clearer, slower cloud movement. */
+.site-scroll-progress{display:none!important}
+.header .desktop-nav a:after{content:none!important;display:none!important}
+body.home-refreshed .sky-hero-image img{animation-name:udbhav-cloud-travel;animation-duration:16s;transform-origin:center 70%}
+@keyframes udbhav-cloud-travel{0%{transform:scale(1.04) translate3d(-1.5%,1%,0)}100%{transform:scale(1.16) translate3d(1.5%,-2%,0)}}
+@media(max-width:700px){body.home-refreshed .sky-hero-image img{animation-duration:20s}}
+@media(prefers-reduced-motion:reduce){body.home-refreshed .sky-hero-image img{animation:none!important}}
+body.home-refreshed .sky-hero-image img{animation-duration:12s;animation-timing-function:linear}
+@media(max-width:700px){body.home-refreshed .sky-hero-image img{animation-duration:16s}}
