@@ -1,0 +1,7 @@
+@media(max-width:700px){
+  .expertise-description>.expertise-visual{position:static;width:100%;margin:0 0 1rem;padding:0;border-bottom:1px solid rgba(1,14,128,.12)}
+  .expertise-description>.expertise-visual .expertise-art{height:190px;min-height:190px;background:#f5f6fb;border-radius:14px}
+  .expertise-description>.expertise-visual .expertise-art pre{font-size:clamp(7px,1.85vw,10px);line-height:1.1}
+  .expertise-description>.expertise-visual figcaption{display:none}
+  .expertise-layout{gap:0!important}
+}
