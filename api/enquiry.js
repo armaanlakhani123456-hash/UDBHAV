@@ -17,7 +17,7 @@ module.exports = async function handler(req, res) {
     if(data[field] !== undefined && (typeof data[field] !== 'string' || data[field].length > max)) return res.status(400).json({ok:false});
   }
   if (!['name','email','phone','message','goals','timing'].every(k=>typeof data[k]==='string' && data[k].trim()) || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email) || /[\r\n]/.test(data.email)) return res.status(400).json({ok:false});
-  if (!Array.isArray(data.service) || data.service.length>9 || data.service.some(v=>typeof v!=='string'||v.length>100)) return res.status(400).json({ok:false});
+  if (!Array.isArray(data.service) || data.service.length>10 || data.service.some(v=>typeof v!=='string'||v.length>100)) return res.status(400).json({ok:false});
   if (!process.env.RESEND_API_KEY || !process.env.ENQUIRY_FROM) return res.status(503).json({ok:false});
   const labels={name:'Name',email:'Email',phone:'Phone',business:'Business',message:'Business and challenge',goals:'Three-month goals',current:'Work tried so far',timing:'Start timeframe',investment:'Expected investment (AED)'};
   const text=Object.entries(labels).map(([key,label])=>label+': '+(data[key]||'Not provided')).join('\n\n')+'\n\nServices: '+(data.service.join(', ')||'To discuss');
