@@ -1,0 +1,98 @@
+/* The triggers are typography on the page, independent of global glass buttons. */
+#services {
+  --line:#cbd1e1;
+  --indent:clamp(2rem,3.4vw,4.5rem);
+  background:linear-gradient(140deg,#f1f5ff 0%,#fff 56%);
+  padding:clamp(3.5rem,6vw,6.5rem) max(var(--margin), (100% - 1640px)/2);
+  border:0;
+}
+#services .expertise-layout {
+  display:grid;grid-template-columns:minmax(0, .92fr) minmax(0,1.28fr);
+  gap:clamp(2.25rem,6vw,6rem);align-items:start;
+}
+#services .expertise-intro-column {position:sticky;top:2.2rem}
+#services .expertise-head {display:block;margin-bottom:1.25rem}
+#services .expertise-kicker {margin:0 0 1.2rem;text-transform:uppercase;font-size:.78rem;letter-spacing:.13em}
+#services #expertise-heading {font-size:clamp(2rem,4.02vw,4.5rem);line-height:1.03;letter-spacing:-.052em;max-width:none}
+#services .expertise-visual {position:static;padding:0;margin:0}
+#services .expertise-art {
+  background:radial-gradient(ellipse closest-side,#aecfff6b,#ddecff47 63%,transparent 100%);
+  height:clamp(16rem,27vw,29rem);min-height:0;
+}
+#services .expertise-art pre {font:bold clamp(7px,1.06vw,18px)/1.2 monospace;letter-spacing:0;color:var(--blue)}
+#services .expertise-visual figcaption {padding:.9rem 0 0;align-items:center;color:var(--blue);font-size:.9rem}
+#services .expertise-position {font: .8rem monospace;letter-spacing:.05em}
+#services .expertise-list {border-color:var(--line);counter-reset:service}
+#services .expertise-item {counter-increment:service;transition:border-color .22s}
+#services .expertise-item:has([aria-expanded=true]) {border-color:var(--blue)}
+#services .expertise-item h3 {font-size:clamp(1.25rem,2vw,2.15rem);font-weight:400;letter-spacing:-.035em}
+#services button.expertise-trigger {
+  display:grid;grid-template-columns:var(--indent) minmax(0,1fr) auto;gap:0;
+  padding:1.1rem 0;min-height:clamp(4.2rem,5.2vw,5.6rem);
+  align-items:center;background:none;border:0;box-shadow:none;border-radius:0;
+  backdrop-filter:none;-webkit-backdrop-filter:none;transition:color .2s;
+}
+#services button.expertise-trigger:before {
+  content:counter(service,decimal-leading-zero);font: .8rem/1 monospace;
+  letter-spacing:0;color:#646c87;
+}
+#services button.expertise-trigger:is(:hover,[aria-expanded=true]):before {color:var(--blue)}
+#services .expertise-trigger span:first-child {padding-right:.75rem}
+#services .expertise-trigger:focus-visible {outline:2px solid var(--blue);outline-offset:2px}
+#services .expertise-trigger .expertise-toggle {
+  position:relative;border-radius:50%;width:2rem;height:2rem;transform:none;
+  background:transparent;transition:color .25s,background-color .25s;
+}
+#services .expertise-toggle::before,#services .expertise-toggle::after {
+  content:'';position:absolute;background:currentColor;top:calc(50% - .8px);
+  height:1.6px;left:26%;width:48%;transition:transform .24s;
+}
+#services .expertise-toggle::after {transform:rotate(90deg)}
+#services [aria-expanded=true] .expertise-toggle {background:var(--blue);color:white}
+#services [aria-expanded=true] .expertise-toggle::after {transform:rotate(0)}
+#services .expertise-description {padding:0 1rem 1.45rem var(--indent)}
+#services .expertise-description p {max-width:54ch;line-height:1.5;color:#484e60}
+#services .expertise-description .expertise-deliverables {gap:.5rem 1rem;margin-top:1rem}
+#services .expertise-description .expertise-deliverables li {border-bottom:0;color:#515775;padding:0}
+#services .expertise-deliverables li:before {content:"";display:inline-block;background:#435eda;width:5px;height:5px;border-radius:50%;margin:0 .5rem .15rem 0}
+#services .service-learn-more,#services .home-services-link a {
+  display:inline-flex;align-items:center;gap:.75rem;color:var(--blue);
+  min-height:44px;padding:0;background:none;border:0;box-shadow:none;
+  border-radius:0;backdrop-filter:none;-webkit-backdrop-filter:none;font-size:1rem;
+}
+#services .service-learn-more {margin-top:.45rem}
+#services .service-learn-more:after,#services .home-services-link a:after {
+  content:'';width:17px;height:17px;background:currentColor;
+  clip-path:polygon(11% 0,100% 0,100% 89%,90% 89%,90% 17%,8% 100%,0 92%,83% 10%,11% 10%);
+  transition:transform .2s;
+}
+#services a:hover:after {transform:translate(2px,-2px)}
+#services .home-services-link {margin-top:1.1rem}
+#services .overview-price-note,#services .rate-conversion-note,#services .rate-source {margin-left:calc((100% - clamp(2.25rem,6vw,6rem)) * .92 / 2.2 + clamp(2.25rem,6vw,6rem))}
+@media(max-width:1000px) {
+  #services .expertise-layout {gap:2rem}
+  #services #expertise-heading {font-size:3.95vw}
+  #services .expertise-description {padding-right:0}
+}
+@media(max-width:700px) {
+  #services {--indent:1.95rem;padding-block:2.8rem;background:linear-gradient(#f1f5ff,#fff 65%)}
+  #services .expertise-layout {display:block}
+  #services .expertise-intro-column {position:static}
+  #services .expertise-head {margin:0 0 1.8rem}
+  #services .expertise-kicker {margin-bottom:.9rem;font-size:.72rem}
+  #services #expertise-heading {font-size:clamp(1.85rem,8.9vw,3.2rem)}
+  #services .expertise-item h3 {font-size:clamp(1.05rem,4.95vw,1.4rem)}
+  #services button.expertise-trigger {min-height:4.2rem;padding:.95rem 0}
+  #services button.expertise-trigger:before {font-size:.7rem}
+  #services .expertise-trigger .expertise-toggle {width:1.7rem;height:1.7rem}
+  #services .expertise-description {padding:0 0 1.25rem var(--indent)}
+  #services .expertise-description p {font-size:.96rem}
+  #services .expertise-visual {margin:0 0 1rem calc(-1 * var(--indent));border:0}
+  #services .expertise-art {min-height:0;height:clamp(9.5rem,44vw,12rem)}
+  #services .expertise-art pre {font-size:clamp(6px,1.8vw,8.6px);line-height:1}
+  #services .expertise-visual figcaption {display:none}
+  #services .overview-price-note,#services .rate-conversion-note,#services .rate-source {margin-left:0}
+}
+@media(prefers-reduced-motion:reduce){
+  #services *,#services *:before,#services *:after {animation:none!important;transition:none!important}
+}
