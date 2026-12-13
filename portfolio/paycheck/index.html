@@ -160,7 +160,39 @@ window.si=window.si||function(){(window.siq=window.siq||[]).push(arguments)};
   <section class="pf-spec">
     <div><h2>Colour Palette</h2><div class="pf-palette"><button type="button" class="pf-swatch" style="--tone:#000000" data-colour="#000000" aria-label="Copy Black #000000"><span>Black<small>#000000</small></span><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M8 8h12v12H8zM4 15V4h11"/></svg></button><button type="button" class="pf-swatch" style="--tone:#FFFFFF" data-colour="#FFFFFF" aria-label="Copy White #FFFFFF"><span>White<small>#FFFFFF</small></span><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M8 8h12v12H8zM4 15V4h11"/></svg></button><button type="button" class="pf-swatch" style="--tone:#F97316" data-colour="#F97316" aria-label="Copy Signal orange #F97316"><span>Signal orange<small>#F97316</small></span><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M8 8h12v12H8zM4 15V4h11"/></svg></button></div>
     <p class="pf-feedback" role="status">Select a colour to copy its hex code.</p></div>
-    <div><h2>Typography</h2><dl><div><dt>Hanson Bold</dt><dd>Display</dd></div><div><dt>Helvetica Neue</dt><dd>Subheadings</dd></div><div><dt>IBM Plex Sans</dt><dd>Body copy</dd></div><div><dt>Clash Display</dt><dd>Emphasis</dd></div></dl></div>
+    </section>
+  <section class="pf-type" aria-labelledby="type-title">
+    <div class="pf-picker">
+      <h2 id="type-title">Typography</h2>
+      <div class="pf-faces" role="group" aria-label="Choose a type sample">
+        <button type="button" aria-pressed="true" aria-controls="type-1"><span>Hanson Bold</span><small>Display</small><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></button>
+        <button type="button" aria-pressed="false" aria-controls="type-2"><span>Helvetica Neue</span><small>Subheadings</small><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></button>
+        <button type="button" aria-pressed="false" aria-controls="type-3"><span>IBM Plex Sans</span><small>Body Copy</small><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></button>
+        <button type="button" aria-pressed="false" aria-controls="type-4"><span>Clash Display</span><small>Emphasis</small><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></button>
+        </div>
+    </div>
+    <div class="pf-proofs" aria-live="polite" aria-atomic="true">
+        <figure id="type-1" class="pf-example signal">
+          <div class="pf-proof-top"><span>Hanson Bold</span><span>01 / 04</span></div>
+          <div class="pf-sample"><span class="pf-cut" style="width:75%;aspect-ratio:232/54"><img src="/portfolio/assets/paycheck/typography.webp" alt="Handle the money" loading="lazy" decoding="async" style="width:304.74138%;margin:-34.48276% 0 0 -80.17241%"></span></div>
+          <figcaption>Heavy capitals open a chapter in just a few words.</figcaption>
+        </figure>
+        <figure id="type-2" class="pf-example signal" hidden>
+          <div class="pf-proof-top"><span>Helvetica Neue</span><span>02 / 04</span></div>
+          <div class="pf-sample"><span class="pf-cut" style="width:75%;aspect-ratio:207/25"><img src="/portfolio/assets/paycheck/typography.webp" alt="Structure and section" loading="lazy" decoding="async" style="width:341.54589%;margin:-72.46377% 0 0 -89.85507%"></span></div>
+          <figcaption>Section titles give readers a clear way into each topic.</figcaption>
+        </figure>
+        <figure id="type-3" class="pf-example signal" hidden>
+          <div class="pf-proof-top"><span>IBM Plex Sans</span><span>03 / 04</span></div>
+          <div class="pf-sample"><span class="pf-cut" style="width:79%;aspect-ratio:312/38"><img src="/portfolio/assets/paycheck/typography.webp" alt="Every long argument we publish is set here, at 55 to 65 characters a line." loading="lazy" decoding="async" style="width:226.60256%;margin:-67.62821% 0 0 -59.61538%"></span></div>
+          <figcaption>Longer passages use a lighter weight and a line length of 55 to 65 characters.</figcaption>
+        </figure>
+        <figure id="type-4" class="pf-example signal" hidden>
+          <div class="pf-proof-top"><span>Clash Display</span><span>04 / 04</span></div>
+          <div class="pf-sample"><span class="pf-cut" style="width:82%;aspect-ratio:332/26"><img src="/portfolio/assets/paycheck/typography.webp" alt="Pull quotes and one true statement." loading="lazy" decoding="async" style="width:212.95181%;margin:-80.12048% 0 0 -56.02410%"></span></div>
+          <figcaption>A tighter, heavier line singles out the key thought in a story.</figcaption>
+        </figure>
+        </div>
   </section>
   <section class="pf-guide"><div class="pf-section-head"><h2>Inside the Brand Book</h2><span>Selected pages from the 50-page guide</span></div><div class="pf-guide-grid"><a href="/portfolio/assets/paycheck/cover.webp" data-enlarge><img src="/portfolio/assets/paycheck/cover.webp" alt="Paycheck brand book — Cover" loading="lazy" decoding="async"><span>Cover <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></span></a><a href="/portfolio/assets/paycheck/logo.webp" data-enlarge><img src="/portfolio/assets/paycheck/logo.webp" alt="Paycheck brand book — Logo" loading="lazy" decoding="async"><span>Logo <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></span></a><a href="/portfolio/assets/paycheck/typography.webp" data-enlarge><img src="/portfolio/assets/paycheck/typography.webp" alt="Paycheck brand book — Typography" loading="lazy" decoding="async"><span>Typography <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></span></a><a href="/portfolio/assets/paycheck/colour.webp" data-enlarge><img src="/portfolio/assets/paycheck/colour.webp" alt="Paycheck brand book — Colour" loading="lazy" decoding="async"><span>Colour <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></span></a><a href="/portfolio/assets/paycheck/language.webp" data-enlarge><img src="/portfolio/assets/paycheck/language.webp" alt="Paycheck brand book — Visual Language" loading="lazy" decoding="async"><span>Visual Language <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></span></a></div></section>
   <nav class="pf-pagination" aria-label="Branding projects">

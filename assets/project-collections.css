@@ -21,7 +21,7 @@
 .pf-wrap svg {flex:none}
 .pf-wrap :is(a,button,.pf-viewport):focus-visible,.pf-modal button:focus-visible {outline:3px solid #618cf8;outline-offset:4px}
 .pf-wrap button,.pf-modal button {cursor:pointer;color:inherit}
-.pf-trail,.pf-controls,.pf-pagination,.pf-edition,.pf-section-head,.pf-spec dl>div,.pf-guide a span {
+.pf-trail,.pf-controls,.pf-pagination,.pf-edition,.pf-section-head,.pf-guide a span {
   display:flex;align-items:center;justify-content:space-between;gap:1rem;
 }
 .pf-trail {color:white;padding-block:clamp(.35rem,1vw,1rem) clamp(1.35rem,2vw,2rem);font-size:clamp(.94rem,1.2vw,1.25rem)}
@@ -72,7 +72,7 @@
 .pf-paycheck .pf-marks figure:first-child {grid-column:span 2}
 .pf-paycheck .pf-marks figure:first-child img,.pf-foundrizz .pf-marks img {aspect-ratio:2.04}
 .pf-paycheck .pf-marks figure:nth-child(2) img {border:1px solid #eee}
-.pf-spec {display:grid;grid-template-columns:1fr 1fr;gap:6vw;border-top:1px solid #dedee5;padding-top:3rem}
+.pf-spec {display:block}
 .pf-spec h2 {margin-bottom:2rem;font-size:clamp(1.8rem,2.5vw,3rem)}
 .pf-palette {display:flex;gap:.65rem}
 .pf-wrap button.pf-swatch {position:relative;flex:1;min-width:0;padding:0 0 .4rem;text-align:left;background:transparent;border:0;box-shadow:none;border-radius:0;backdrop-filter:none}
@@ -81,10 +81,6 @@
 .pf-swatch svg {position:absolute;top:.6rem;right:.6rem;color:#141414;background:#fff;border-radius:50%;width:28px;height:28px;padding:6px}
 .pf-swatch:hover svg {background:var(--blue);color:white}
 .pf-wrap .pf-feedback {font-size:.86rem;margin-top:1rem}
-.pf-spec dl>div {border-bottom:1px solid #dedee5;padding:1.05rem 0}
-.pf-spec dl>div:first-child {padding-top:0}
-.pf-spec dt {font-size:clamp(1.1rem,1.6vw,1.75rem);letter-spacing:-.025em}
-.pf-spec dd {font-size:.9rem;color:#565865;text-align:right}
 .pf-guide-grid {grid-auto-flow:row;grid-template-columns:repeat(6,minmax(0,1fr));row-gap:2rem}
 .pf-guide-grid a {grid-column:span 2;cursor:zoom-in}
 .pf-guide-grid a:nth-child(-n+2) {grid-column:span 3}
@@ -153,7 +149,6 @@ body:has(.pf-modal[open]) {overflow:hidden}
   .pf-intro p:not(.pf-tag) {max-width:52ch}
   .pf-intro h1,.pf-ambrosia-pharmaceuticals .pf-intro h1 {font-size:clamp(2.65rem,7.8vw,4.4rem)}
   .pf-ambrosia-pharmaceuticals .pf-intro h1 {max-width:10ch}
-  .pf-spec {grid-template-columns:1fr;gap:2.5rem}
   .pf-path ol {grid-template-columns:1fr;gap:2rem}
   .pf-marks,.pf-guide-grid {gap:1rem}
 }
@@ -174,7 +169,6 @@ body:has(.pf-modal[open]) {overflow:hidden}
   .pf-cover img+img {width:69%}
   .pf-section-head {flex-direction:column;gap:1.2rem}
   .pf-section-head p {flex:auto}
-  .pf-spec {padding-top:2rem}
   .pf-spec h2 {margin-bottom:1.4rem}
   .pf-marks,.pf-guide-grid {grid-auto-flow:row;grid-template-columns:1fr 1fr;gap:1.4rem .65rem}
   .pf-marks figure:first-child,.pf-foundrizz .pf-marks figure,.pf-guide-grid a:first-child {grid-column:1/-1}
@@ -201,4 +195,125 @@ body:has(.pf-modal[open]) {overflow:hidden}
   .pf-switch:hover svg {translate:3px 0}
   .pf-go:hover svg {translate:2px -2px}
   @keyframes pf-arrive {from{opacity:0;transform:translateY(16px)}}
+}
+/* Show the original lettering and interface details from the project artwork. */
+.pf-cut {display:block;position:relative;overflow:hidden;isolation:isolate}
+.pf-cut img {display:block;max-width:none;position:absolute;inset:0 auto auto 0;height:auto}
+.pf-type,.pf-details {margin-top:var(--gap)}
+.pf-type {display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:5vw;align-items:center}
+.pf-type .pf-picker {grid-column:2;grid-row:1}
+.pf-type .pf-proofs {grid-column:1;grid-row:1}
+.pf-faces {margin-top:clamp(1.5rem,2.6vw,3rem);border-top:1px solid #d9d9e0}
+.pf-type .pf-faces button {
+  display:grid;align-items:center;text-align:left;grid-template-columns:1fr auto 20px;
+  width:100%;gap:.7rem;padding:1.2rem .4rem 1.2rem 0;color:#34343a;min-height:54px;
+  border:0;border-bottom:1px solid #d9d9e0;border-radius:0;background:none;box-shadow:none;backdrop-filter:none;
+}
+.pf-faces button span {letter-spacing:-.035em;font-size:clamp(1.08rem,1.6vw,1.7rem);line-height:1.15}
+.pf-faces button small {color:#585865;font-size:clamp(.8rem,1vw,1rem)}
+.pf-faces button svg {opacity:.38;transform:rotate(-45deg)}
+.pf-type .pf-faces button:is([aria-pressed=true],:hover) {color:var(--blue)}
+.pf-type .pf-faces [aria-pressed=true] {border-bottom-color:var(--blue)}
+.pf-faces [aria-pressed=true] small {color:inherit}
+.pf-faces [aria-pressed=true] svg {opacity:1;transform:rotate(180deg)}
+.pf-proofs {container-type:inline-size;display:grid;isolation:isolate}
+.pf-proofs .pf-example {
+  grid-area:1/1;min-height:max(29rem,61cqw);padding:5%;
+  display:grid;grid-template-rows:auto 1fr auto;isolation:isolate;position:relative;
+}
+.pf-proof-top {display:flex;justify-content:space-between;gap:1rem;align-items:center;letter-spacing:.055em;text-transform:uppercase;font:500 clamp(.7rem,1.65cqw,.88rem)/1.4 ui-monospace,monospace}
+.pf-sample {display:grid;place-items:center;position:relative;margin:4cqw 0;min-height:32cqw}
+.pf-sample:before,.pf-sample:after {content:"";position:absolute;inset:0 0 auto;border-top:1px solid;opacity:.3}
+.pf-sample:after {top:auto;bottom:0}
+.pf-proofs figcaption {font-size:clamp(.94rem,2.35cqw,1.2rem);line-height:1.35;max-width:43ch;min-height:2.7em}
+.pf-example.linen {background:#eeebe5;color:#5a4132}
+.pf-example.linen .pf-cut img {filter:brightness(1.15)}
+.pf-example.linen .pf-cut {mix-blend-mode:multiply}
+.pf-example.thread {
+  color:white;background:#251914 url('/portfolio/assets/editions/hausse.webp') center/cover;
+  background-blend-mode:multiply;
+}
+.pf-example.thread .pf-cut {box-shadow:0 14px 34px #0004}
+.pf-example.signal {background:radial-gradient(ellipse 65% 32% at 85% 111%,#a74505,transparent),#0b0b0b;color:white}
+.pf-example.signal .pf-cut {filter:invert(1);mix-blend-mode:screen}
+.pf-example.signal .pf-proof-top {color:#ff873b}
+.pf-example.electric {background:#124de5;color:white}
+.pf-example.electric .pf-cut {filter:invert(1);mix-blend-mode:screen}
+.pf-example.arrival {background:#000;color:#fff}
+.pf-example.arrival .pf-cut {transform:scale(1.1)}
+.pf-proofs .pf-example[hidden] {display:grid;visibility:hidden;pointer-events:none}
+.pf-brand .pf-spec {display:block;padding-top:0;border:none}
+.pf-spec .pf-swatch:before {aspect-ratio:3.4}
+.pf-spec .pf-swatch span {display:flex;align-items:center;justify-content:space-between;gap:.25rem}
+.pf-spec .pf-swatch small {margin:0}
+.pf-spec .pf-feedback {margin-top:.75rem}
+.pf-details h2 {margin-bottom:clamp(1.6rem,3vw,3rem)}
+.pf-pair {display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:2rem clamp(1rem,2vw,2.25rem)}
+.pf-kit,.pf-feature {display:contents}
+.pf-kit>div:first-child,.pf-inset {min-width:0;container-type:inline-size;grid-row:1}
+.pf-kit>div+div,.pf-feature>div {grid-row:2}
+.pf-pair .pf-kit>div {grid-column:1}
+.pf-pair .pf-feature>* {grid-column:2}
+.pf-sign {background:#0a0a0a;aspect-ratio:1.48;position:relative}
+.pf-sign img {width:100%;height:100%;display:block;position:absolute;object-fit:cover}
+.pf-foundrizz .pf-sign img {object-fit:contain;background:#000}
+.pf-web.pf-paycheck .pf-sign img {
+  object-fit:contain;filter:brightness(0) invert(1);width:77%;height:100%;left:11.5%;
+}
+.pf-web.pf-paycheck .pf-sign {background:radial-gradient(ellipse 95% 125% at 75% 120%,#ff781c 5%,#a42c00 45%,#230e07 75%,#0b0807)}
+.pf-web.pf-global-expo-summit .pf-sign img {object-fit:contain}
+.pf-web.pf-global-expo-summit .pf-sign {background:#fff5ed}
+.pf-modal.pf-closeup {width:min(94vw,1150px)}
+.pf-modal .pf-cut {width:100%;cursor:zoom-in}
+.pf-modal.pf-zoomed .pf-cut {width:200%}
+.pf-modal .pf-cut img {max-width:none}
+.pf-modal.pf-zoomed .pf-cut img {cursor:zoom-out}
+.pf-closeup .pf-viewer {width:100%}
+
+.pf-chips {display:flex;gap:.5rem;margin-top:.5rem}
+.pf-chips span {flex:1;font:clamp(.72rem,2.6cqw,.93rem) ui-monospace,monospace;letter-spacing:.02em;color:#50515a}
+.pf-chips span:before {display:block;content:"";height:10cqw;background:var(--chip);border:1px solid #0001;margin-bottom:.55rem}
+.pf-inset {display:grid;place-items:center;isolation:isolate;position:relative;background:var(--mat,#e1ddd7);cursor:zoom-in}
+.pf-inset .pf-cut {width:84%;border-radius:1cqw;box-shadow:0 .3cqw 1.4cqw #0001,0 2.3cqw 5cqw -1cqw #0003}
+.pf-web.pf-hausse .pf-inset {--mat:#b49c88}
+.pf-web.pf-foundrizz .pf-inset {--mat:#152551;background:linear-gradient(125deg,#152551,#4678c9)}
+.pf-web.pf-ambrosia-pharmaceuticals .pf-inset {--mat:#badde9}
+.pf-web.pf-jay-ell-productions .pf-inset,.pf-web.pf-paycheck .pf-inset {--mat:black}
+.pf-web.pf-global-expo-summit .pf-inset {--mat:#ffe9df}
+.pf-web:is(.pf-paycheck,.pf-jay-ell-productions) .pf-inset .pf-cut {width:66%;box-shadow:none}
+.pf-zoom-icon {position:absolute;right:1rem;bottom:1rem;display:grid;place-items:center;border-radius:50%;width:40px;height:40px;background:white;color:#111;box-shadow:0 2px 6px #0001}
+.pf-inset:hover .pf-zoom-icon {background:var(--blue);color:white}
+.pf-details h3 {font-size:clamp(1.45rem,2vw,2.25rem);margin-bottom:.6rem;letter-spacing:-.035em}
+.pf-details p {font-size:clamp(.98rem,1.15vw,1.18rem);max-width:64ch}
+@media(max-width:950px) {
+  .pf-type {grid-template-columns:1.15fr 1fr;gap:3.5vw}
+  .pf-type .pf-faces button {gap:.5rem;padding-block:1rem}
+  .pf-proofs .pf-example {min-height:25rem}
+  .pf-pair {row-gap:1.25rem}
+}
+@media(max-width:760px) {
+  .pf-type {grid-template-columns:1fr;gap:1.5rem}
+  .pf-type .pf-picker {display:contents}
+  .pf-type .pf-proofs {grid-column:1;grid-row:2}
+  .pf-type h2 {grid-row:1}
+  .pf-type .pf-faces {grid-row:3;margin-top:0}
+  .pf-type .pf-faces button {padding-block:.85rem}
+  .pf-faces [aria-pressed=true] svg {transform:rotate(-90deg)}
+  .pf-proofs .pf-example {min-height:max(17rem,60cqw);padding:6%}
+  .pf-proofs figcaption {font-size:.9rem}
+  .pf-spec .pf-swatch:before {aspect-ratio:1.25}
+  .pf-spec .pf-swatch span {display:block}
+  .pf-spec .pf-swatch small {margin-top:.35rem}
+  .pf-pair {display:block}
+  .pf-kit,.pf-feature {display:block}
+  .pf-kit>div+div,.pf-feature>div {margin-top:1.35rem}
+  .pf-feature {margin-top:2rem}
+  .pf-inset {width:100%;aspect-ratio:1.44}
+  .pf-zoom-icon {bottom:.6rem;right:.6rem;width:33px;height:33px}
+  .pf-chips span {font-size:.77rem}
+}
+@media(prefers-reduced-motion:no-preference) {
+  .pf-example:not([hidden]) .pf-sample {animation:pf-proof-in .32s ease-out}
+  .pf-faces svg {transition:transform .22s ease}
+  @keyframes pf-proof-in {from {opacity:0;translate:0 5px}}
 }

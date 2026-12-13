@@ -43,6 +43,27 @@
     });
   }
 
+  const faces = [...document.querySelectorAll('.pf-faces button')];
+  function selectFace(current) {
+    for (const button of faces) {
+      const active = current === button;
+      button.setAttribute('aria-pressed', String(active));
+      document.getElementById(button.getAttribute('aria-controls')).hidden = !active;
+    }
+  }
+  faces.forEach((button, index) => {
+    button.addEventListener('click', () => selectFace(button));
+    button.addEventListener('keydown', event => {
+      const steps = {ArrowDown:1, ArrowRight:1, ArrowUp:-1, ArrowLeft:-1};
+      const step = steps[event.key];
+      if (!step) return;
+      event.preventDefault();
+      const next = faces[(index + step + faces.length) % faces.length];
+      next.focus({preventScroll:true});
+      selectFace(next);
+    });
+  });
+
   // Links fall back to the original artwork when dialogs are unavailable.
   if (!window.HTMLDialogElement) return;
   for (const link of document.querySelectorAll('[data-enlarge]')) {
@@ -54,14 +75,24 @@
       dialog.setAttribute('aria-labelledby','pf-modal-title');
       dialog.innerHTML = '<form method="dialog"><span id="pf-modal-title"></span><button type="button" aria-label="Zoom in" class="pf-zoom"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M6 10h8"/><path class="pf-plus" d="M10 6v8"/></svg></button><button type="submit" aria-label="Close preview" autofocus><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6"><path d="M5 5l14 14M5 19 19 5"/></svg></button></form>';
       const source = link.querySelector('img') || preview.querySelector('img');
-      dialog.querySelector('span').textContent = preview ? document.querySelector('#page-hero-heading').textContent + ' · Website Preview' : source.alt;
+      dialog.querySelector('span').textContent = link.closest('.pf-preview') ? document.querySelector('#page-hero-heading').textContent + ' · Website Preview' : source.alt;
       const image = new Image();
       image.src = link.href;
       image.alt = source.alt;
       const viewer = document.createElement('div');
       viewer.className = 'pf-viewer';
       viewer.tabIndex = 0;
-      viewer.append(image);
+      const detail = link.querySelector('.pf-cut');
+      if (detail) {
+        dialog.classList.add('pf-closeup');
+        const crop = detail.cloneNode(false);
+        image.style.cssText = source.style.cssText;
+        crop.append(image);
+        viewer.append(crop);
+        dialog.querySelector('span').textContent = link.closest('.pf-feature').querySelector('h3').textContent;
+      } else {
+        viewer.append(image);
+      }
       dialog.append(viewer);
       const zoom = dialog.querySelector('.pf-zoom');
       function toggleZoom() {

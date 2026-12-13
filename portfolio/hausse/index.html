@@ -160,7 +160,45 @@ window.si=window.si||function(){(window.siq=window.siq||[]).push(arguments)};
   <section class="pf-spec">
     <div><h2>Colour Palette</h2><div class="pf-palette"><button type="button" class="pf-swatch" style="--tone:#806352" data-colour="#806352" aria-label="Copy Mocha #806352"><span>Mocha<small>#806352</small></span><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M8 8h12v12H8zM4 15V4h11"/></svg></button><button type="button" class="pf-swatch" style="--tone:#F9F8F4" data-colour="#F9F8F4" aria-label="Copy Ivory #F9F8F4"><span>Ivory<small>#F9F8F4</small></span><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M8 8h12v12H8zM4 15V4h11"/></svg></button><button type="button" class="pf-swatch" style="--tone:#E0E0E0" data-colour="#E0E0E0" aria-label="Copy Grey #E0E0E0"><span>Grey<small>#E0E0E0</small></span><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M8 8h12v12H8zM4 15V4h11"/></svg></button></div>
     <p class="pf-feedback" role="status">Select a colour to copy its hex code.</p></div>
-    <div><h2>Typography</h2><dl><div><dt>LP Horizont Caps</dt><dd>Wordmark</dd></div><div><dt>The Seasons Light</dt><dd>Headlines</dd></div><div><dt>Room Black</dt><dd>Section titles</dd></div><div><dt>Madefor Text</dt><dd>Body copy</dd></div></dl></div>
+    </section>
+  <section class="pf-type" aria-labelledby="type-title">
+    <div class="pf-picker">
+      <h2 id="type-title">Typography</h2>
+      <div class="pf-faces" role="group" aria-label="Choose a type sample">
+        <button type="button" aria-pressed="true" aria-controls="type-1"><span>The Silver Editorial Italic</span><small>Accents</small><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></button>
+        <button type="button" aria-pressed="false" aria-controls="type-2"><span>LP Horizont Caps</span><small>Wordmark</small><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></button>
+        <button type="button" aria-pressed="false" aria-controls="type-3"><span>The Seasons Light</span><small>Headlines</small><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></button>
+        <button type="button" aria-pressed="false" aria-controls="type-4"><span>Room Black</span><small>Section Titles</small><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></button>
+        <button type="button" aria-pressed="false" aria-controls="type-5"><span>Madefor Text</span><small>Body Copy</small><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></button>
+        </div>
+    </div>
+    <div class="pf-proofs" aria-live="polite" aria-atomic="true">
+        <figure id="type-1" class="pf-example linen">
+          <div class="pf-proof-top"><span>The Silver Editorial Italic</span><span>01 / 05</span></div>
+          <div class="pf-sample"><span class="pf-cut" style="width:49%;aspect-ratio:165/115"><img src="/portfolio/assets/web-projects/hausse.webp" alt="Our Expertise" loading="lazy" decoding="async" style="width:428.48485%;margin:-289.69697% 0 0 -6.06061%"></span></div>
+          <figcaption>A flowing italic introduces the list of manufacturing services.</figcaption>
+        </figure>
+        <figure id="type-2" class="pf-example linen" hidden>
+          <div class="pf-proof-top"><span>LP Horizont Caps</span><span>02 / 05</span></div>
+          <div class="pf-sample"><span class="pf-cut" style="width:77%;aspect-ratio:576/99"><img src="/portfolio/assets/hausse/wordmark-light.png" alt="HAUSSE" loading="lazy" decoding="async" style="width:122.74306%;margin:-52.77778% 0 0 -11.45833%"></span></div>
+          <figcaption>Wide capitals give the Hausse name its distinctive horizontal shape.</figcaption>
+        </figure>
+        <figure id="type-3" class="pf-example thread" hidden>
+          <div class="pf-proof-top"><span>The Seasons Light</span><span>03 / 05</span></div>
+          <div class="pf-sample"><span class="pf-cut" style="width:100%;aspect-ratio:707/103"><img src="/portfolio/assets/web-projects/hausse.webp" alt="At Hausse, we blend innovation and craftsmanship to create high quality garments that inspire. With cutting edge technology and a dedicated design team, we bring your vision to life while combining fashion and manufacturing standards." loading="lazy" decoding="async" style="width:100.00000%;margin:-33.66337% 0 0 0.00000%"></span></div>
+          <figcaption>Fine serifs bring a lighter texture to the opening message.</figcaption>
+        </figure>
+        <figure id="type-4" class="pf-example linen" hidden>
+          <div class="pf-proof-top"><span>Room Black</span><span>04 / 05</span></div>
+          <div class="pf-sample"><span class="pf-cut" style="width:55%;aspect-ratio:122/27"><img src="/portfolio/assets/web-projects/hausse.webp" alt="Design Consultancy" loading="lazy" decoding="async" style="width:579.50820%;margin:-494.26230% 0 0 -182.78689%"></span></div>
+          <figcaption>Bold labels separate one manufacturing service from the next.</figcaption>
+        </figure>
+        <figure id="type-5" class="pf-example linen" hidden>
+          <div class="pf-proof-top"><span>Madefor Text</span><span>05 / 05</span></div>
+          <div class="pf-sample"><span class="pf-cut" style="width:76%;aspect-ratio:236/37"><img src="/portfolio/assets/web-projects/hausse.webp" alt="Expertly tailoring innovative designs to enhance fabric and elevate style with precision and finesse." loading="lazy" decoding="async" style="width:299.57627%;margin:-253.81356% 0 0 -188.55932%"></span></div>
+          <figcaption>Short, left-aligned descriptions sit alongside each service.</figcaption>
+        </figure>
+        </div>
   </section>
   
   <nav class="pf-pagination" aria-label="Branding projects">
