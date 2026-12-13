@@ -55,8 +55,8 @@
 .meaning h2 {font-size:clamp(2rem,3.5vw,4rem);line-height:1.08;max-width:21ch;text-wrap:pretty}
 .word-display {width:100%;align-self:stretch;display:flex;flex-direction:column;justify-content:center;color:var(--blue)}
 .script-stage {display:grid;place-items:center;min-height:clamp(12rem,19vw,22rem);overflow:hidden}
-.script-word {font-size:clamp(4rem,8vw,9rem);line-height:1.55;text-align:center;white-space:nowrap;transition:opacity .2s,transform .2s}
-.script-word.switching {opacity:0;transform:translateY(-6px)}
+.script-word {font-size:clamp(4rem,8vw,9rem);line-height:1.55;text-align:center;white-space:nowrap;transition:opacity .1s,transform .1s}
+.script-word.switching {opacity:0;transform:translateY(-3px)}
 .script-bar:not([hidden]) {border-top:1px solid var(--line);display:flex;align-items:center;gap:.25rem;padding-top:.5rem}
 .script-label {margin-right:auto;font-size:.96rem}
 #about .script-bar button {border-radius:50%;width:44px;display:grid;place-items:center}

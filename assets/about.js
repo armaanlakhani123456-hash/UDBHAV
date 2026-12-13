@@ -87,13 +87,13 @@
     };
     if (reduced.matches) return change();
     word.classList.add('switching');
-    fade = setTimeout(change,195);
+    fade = setTimeout(change,100);
   }
   function syncLanguage() {
     clearInterval(timer);
     clearTimeout(fade);
     word.classList.remove('switching');
-    if (!paused && inView && !document.hidden) timer = setInterval(nextLanguage,3300);
+    if (!paused && inView && !document.hidden) timer = setInterval(nextLanguage,1200);
     pause.setAttribute('aria-label',paused ? 'Play language rotation':'Pause language rotation');
     pause.querySelector('path').setAttribute('d',paused?'M7 5l11 7-11 7Z':'M8 5v14M16 5v14');
   }
