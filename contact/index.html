@@ -111,4 +111,23 @@ function fit(){word.style.setProperty('--footer-wordmark-fit','1');const width=w
 function show(i){index=i;const[text,lang,dir]=variants[index];word.textContent=text;word.lang=lang;word.dir=dir;word.classList.remove('changing');fit();window.udbhavFooterLogo.index=index}
 window.udbhavFooterLogo={variants:variants.map(v=>v[0]),index:0};setInterval(()=>{if(!visible||document.hidden||reduced.matches)return;word.classList.add('changing');fade=setTimeout(()=>show((index+1)%variants.length),160)},2800);new IntersectionObserver(entries=>{visible=entries[0].isIntersecting&&entries[0].intersectionRatio>0;if(!visible){clearTimeout(fade);word.classList.remove('changing')}},{threshold:[0,.001]}).observe(box);new ResizeObserver(fit).observe(box);document.addEventListener('visibilitychange',()=>{if(document.hidden){clearTimeout(fade);word.classList.remove('changing')}});reduced.addEventListener('change',()=>{clearTimeout(fade);word.classList.remove('changing');if(reduced.matches)show(0)});document.fonts.ready.then(fit);show(0);
 })();
-</script><script src="/assets/site-motion.js"></script><script>(()=>{if(new URLSearchParams(location.search).get("service")==="ai-search-optimisation"){const choice=document.querySelector('input[name="service"][value="AI Search Optimisation"]');if(choice)choice.checked=true}})();</script></body></html>
+</script><script src="/assets/site-motion.js"></script><script>
+(() => {
+  const slug = new URLSearchParams(location.search).get('service');
+  const services = {
+    "performance-marketing": "Performance Marketing",
+    "branding": "Branding \u0026 Brand Strategy",
+    "websites-ecommerce": "Websites \u0026 E-Commerce",
+    "content-production": "Content \u0026 Production",
+    "photography-videography": "Photography \u0026 Videography",
+    "social-email": "Social \u0026 Email Marketing",
+    "personal-brand": "Personal Brand",
+    "search-discovery": "Search \u0026 Discovery",
+    "ai-search-optimisation": "AI Search Optimisation",
+    "crm-automation": "CRM \u0026 Automation"
+};
+  const matches = [...document.querySelectorAll('input[name="service"]')];
+  const option = matches.find(input => input.value === services[slug]);
+  if (option) option.checked = true;
+})();
+</script></body></html>
