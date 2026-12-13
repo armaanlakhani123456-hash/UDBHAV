@@ -1,0 +1,172 @@
+/* Contact and discovery call questionnaire */
+#contact {
+  --edge-space:max(var(--margin), (100% - 1480px)/2);
+  --ink:#101326;
+  --copy:#47516a;
+  --line:#c8d2e8;
+  color:var(--ink);
+  background:white;
+}
+#contact [hidden]{display:none!important}
+#contact :where(h1,h2,h3,p,ol,fieldset,legend){margin:0;padding:0}
+#contact :where(h1,h2,h3){line-height:1.04;letter-spacing:-.048em;font-weight:400}
+#contact svg{flex:none;fill:none;stroke:currentColor;stroke-width:1.65;transition:transform .22s}
+#contact .eyebrow{font-size:.76rem;letter-spacing:.12em;text-transform:uppercase;margin-bottom:1.35rem}
+#contact :where(button,a,input,textarea,select):focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+#contact :is(.header,.welcome) :focus-visible{outline-color:white}
+#contact .conversation{
+  isolation:isolate;position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(32rem,1.08fr);
+  align-items:start;gap:clamp(2rem,5.5vw,6.4rem);min-height:95svh;
+  padding:calc(var(--header) + clamp(1.2rem,2.4vw,3rem)) var(--edge-space) clamp(5rem,9vw,10rem);
+  background:radial-gradient(ellipse at 76% 54%,#4b69ff99,transparent 56%),
+    linear-gradient(174deg,#000636 0%,#010e80 44%,#1239b0 65%,#89baff 84%,white 100%);
+}
+.conversation::after{content:"";position:absolute;inset:80% 0 -1px;z-index:-1;background:linear-gradient(transparent,#fff);pointer-events:none}
+.conversation .header{color:white;left:var(--edge-space);right:var(--edge-space)}
+.welcome{color:white;padding-top:clamp(2rem,5vw,5rem)}
+.welcome .eyebrow{color:#d6e3ff}
+#contact h1{font-size:clamp(3.1rem,5.45vw,5.75rem);line-height:1.01;letter-spacing:-.061em}
+#contact .welcome .intro{max-width:37ch;color:#ecf3ff;font-size:clamp(1.05rem,1.41vw,1.48rem);line-height:1.52;letter-spacing:-.012em;margin:1.55rem 0 1.15rem}
+.welcome .email{font-size:clamp(1rem,1.18vw,1.3rem);display:inline-flex;min-height:44px;align-items:center;gap:.65rem}
+.welcome .email:hover{text-decoration:underline;text-underline-offset:.3rem}
+.sound{position:absolute;left:0;bottom:3%;width:100%;height:41%;z-index:-1;pointer-events:none}
+#contact .sheet {
+  background:white;color:var(--ink);border-radius:clamp(1.2rem,1.85vw,2.1rem);
+  padding:clamp(1.8rem,3.05vw,3.35rem);min-width:0;scroll-margin-top:.4rem;
+  box-shadow:0 28px 70px -25px #03166b44,0 4px 10px -4px #0012680e;
+}
+.sheet:focus,.sheet h2:focus{outline:none}
+#contact .sheet button{
+  cursor:pointer;padding:0;background:none;border:none;border-radius:0;box-shadow:none;min-height:44px;
+  color:var(--blue);backdrop-filter:none;-webkit-backdrop-filter:none;
+}
+#contact .sheet button:disabled{cursor:default;opacity:1}
+#contact .steps{list-style:none;display:flex;align-items:center;margin:-.42rem 0 clamp(1.3rem,2vw,2.1rem)}
+.steps li{display:flex;align-items:center}
+.steps li+li{flex:1}
+.steps li+li:before{content:"";height:1px;flex:1;background:var(--line);margin:0 clamp(.5rem,1.2vw,1.4rem)}
+#contact .steps button{display:flex;align-items:center;gap:.55rem;font-size:.9rem;letter-spacing:-.012em;color:#58627a}
+#contact .steps span{display:grid;place-items:center;width:1.8rem;height:1.8rem;border-radius:50%;background:#eff2fa;font-size:.83rem;font-variant-numeric:tabular-nums}
+#contact .steps :is([aria-current],.complete) button{color:var(--blue)}
+#contact .steps [aria-current] span{background:var(--blue);color:white}
+#contact .steps .complete span{background:#dfe9ff}
+#contact .steps .complete button:hover{text-decoration:underline;text-underline-offset:.25rem}
+#contact .sheet h2{font-size:clamp(1.9rem,2.65vw,2.85rem);margin-bottom:1.6rem;text-wrap:balance}
+#contact .fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.32rem .98rem}
+.fields .wide{grid-column:1/-1}
+.entry label,.interests legend{display:block;font-size:.96rem;line-height:1.32;letter-spacing:-.012em;margin-bottom:.58rem}
+.entry label span,.interests legend span{font-size:.87rem;color:#5a6173}
+#contact .entry :is(input,textarea,select){
+  display:block;background:#f9faff;border:1px solid #c7cfe4;border-radius:10px;color:var(--ink);width:100%;
+  font:inherit;font-size:1rem;line-height:1.38;padding:.82rem .95rem;min-height:48px;
+  transition:border-color .18s,background-color .18s
+}
+#contact .entry :is(input,textarea,select):focus{border-color:var(--blue);background:white;outline:2px solid #010e801a;outline-offset:1px}
+#contact .entry :is(input,textarea)::placeholder{color:#687188;opacity:1}
+#contact .entry textarea{resize:vertical;height:6.3rem;min-height:5rem}
+#contact .entry select{cursor:pointer;padding-right:1.7rem;text-overflow:ellipsis}
+#contact .entry [aria-invalid=true]{border-color:#ac2340}
+.entry .error{font-size:.86rem;line-height:1.3;color:#a51d39;margin-top:.43rem}
+#contact .interests{border:0;min-inline-size:0;margin-top:1.45rem}
+#contact .interests legend{margin-bottom:.69rem}
+.options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.46rem}
+.pick{display:flex;position:relative;cursor:pointer;min-width:0}
+.pick input{position:absolute;opacity:0;pointer-events:none;width:1px;height:1px;left:50%;top:50%;margin:0}
+.pick span{
+  display:flex;flex:1;align-items:center;justify-content:space-between;gap:.34rem;
+  min-height:44px;padding:.64rem .8rem;border:1px solid #d4dbeb;border-radius:10px;color:#28324b;
+  font-size:clamp(.82rem,1.01vw,1.02rem);line-height:1.17;letter-spacing:-.014em;
+  transition:background .18s,border-color .18s,color .18s
+}
+.pick i{width:12px;height:12px;flex:none;position:relative;color:#566583}
+.pick i:before,.pick i:after{content:"";position:absolute;left:0;top:5px;width:12px;height:1.5px;background:currentColor}
+.pick i:after{transform:rotate(90deg)}
+@media(hover:hover){.pick:hover span{background:#f2f6ff;border-color:#8497c6}}
+.pick input:checked+span{background:var(--blue);border-color:var(--blue);color:white}
+.pick input:checked+span i{color:white;transform:rotate(-45deg) translate(1px,-1px)}
+.pick input:checked+span i:after{width:6px;left:-2px;top:3px}
+.pick input:focus-visible+span{outline:2px solid var(--blue);outline-offset:2px}
+#contact .actions{display:flex;justify-content:space-between;align-items:center;gap:.8rem;margin-top:1.8rem}
+#contact .sheet .primary,.actions .plan,#contact .actions .previous{
+  display:inline-flex;align-items:center;justify-content:center;gap:.65rem;min-height:46px;
+  font-size:.96rem;line-height:1.2;letter-spacing:-.01em;color:var(--blue)
+}
+#contact .sheet .primary{background:var(--blue);color:white;border-radius:3rem;padding:.9rem 1.45rem;transition:background .2s}
+#contact .sheet .primary:hover{background:#1b37bd}
+#contact .sheet .primary:disabled{background:#5063ae}
+#contact .sheet .primary:hover svg{transform:translateX(3px)}
+#contact .actions .previous svg{transform:rotate(180deg)}
+#contact .actions .previous:hover svg{transform:translateX(-3px) rotate(180deg)}
+#contact .plan svg{transform:rotate(-45deg);width:17px}
+#contact .plan:hover svg{transform:translate(2px,-2px) rotate(-45deg)}
+#contact #enquiry-note{font-size:.9rem;line-height:1.48;color:var(--copy);margin:1.45rem 0 0}
+.enquiry-trap{position:absolute;height:1px;width:1px;overflow:hidden;clip-path:inset(50%);pointer-events:none}
+#contact .enquiry-status{margin-top:1rem;padding:.9rem 1rem;font-size:.93rem;line-height:1.5;border-radius:8px;background:#fff3f4;color:#831934}
+#contact .enquiry-status a{text-underline-offset:.2rem;text-decoration:underline}
+.confirmation,.fallback{padding-block:clamp(1.5rem,5vw,5rem)}
+.confirmation .done{display:grid;place-items:center;width:3.3rem;height:3.3rem;border-radius:50%;background:#e4ecff;color:var(--blue);margin-bottom:2rem}
+.done svg{width:28px;height:28px}
+#contact :is(.confirmation,.fallback) p{font-size:1.08rem;line-height:1.52;color:var(--copy);margin-bottom:1.75rem}
+#contact .after{display:grid;grid-template-columns:.96fr 1.04fr;gap:7%;padding:clamp(2rem,4vw,4.5rem) var(--edge-space) clamp(2.5rem,5vw,6rem)}
+#contact .after .eyebrow{color:var(--blue)}
+#contact .after h2{font-size:clamp(2.45rem,4.5vw,5rem);max-width:12ch;text-wrap:balance;line-height:1.02;letter-spacing:-.052em}
+#contact .after p:not(.eyebrow){font-size:clamp(1rem,1.21vw,1.3rem);color:var(--copy);line-height:1.53;letter-spacing:-.008em}
+#contact .after>div>p:last-child{margin-top:1.35rem;max-width:35ch}
+.after ol{list-style:none;counter-reset:step}
+.after li{counter-increment:step;position:relative;padding:1.5rem 0 1.6rem clamp(2.7rem,4vw,4rem);border-top:1px solid var(--line)}
+.after li:last-child{border-bottom:1px solid var(--line)}
+.after li:before{content:counter(step,decimal-leading-zero);color:var(--blue);font:normal .8rem/1 monospace;letter-spacing:.06em;position:absolute;left:0;top:1.9rem}
+#contact .after h3{font-size:clamp(1.32rem,1.82vw,2rem);letter-spacing:-.03em;margin-bottom:.6rem}
+@media(min-width:901px) and (max-width:1120px){
+  #contact .conversation{grid-template-columns:minmax(0,1fr) minmax(29rem,1.25fr);gap:3vw}
+  #contact .sheet{padding:1.7rem}
+  #contact h1{font-size:4.68vw}
+  .pick span{padding-inline:.6rem}
+  #contact .fields{grid-template-columns:1fr}
+}
+@media(max-width:900px) {
+  #contact .conversation{display:block;min-height:0;padding-block:calc(var(--header) + 2.3rem) 3.7rem;
+    background:linear-gradient(175deg,#000638,#010e80 28%,#325bdb 54%,white 94%)}
+  .welcome,#contact .sheet{max-width:39rem;margin-inline:auto}
+  .welcome{padding-top:0}
+  #contact .welcome .intro{margin:1.15rem 0 .62rem}
+  #contact h1{font-size:clamp(2.45rem,9.7vw,4.5rem)}
+  #contact .welcome .eyebrow{margin-bottom:1rem}
+  #contact .sheet{margin-top:4.5rem}
+  #contact .sound{height:12rem;top:var(--wave-top,20rem);bottom:auto}
+  #contact .after{grid-template-columns:1fr;gap:2rem;max-width:calc(39rem + 2 * var(--margin));margin:auto}
+  #contact .after h2{max-width:none}
+  #contact .after>div>p:last-child{max-width:42ch;margin-top:1rem}
+}
+@media(max-width:600px){
+  #contact .conversation{padding-top:calc(var(--header) + 1.25rem);padding-inline:1rem}
+  .welcome{padding-inline:.5rem}
+  #contact h1{font-size:clamp(2.1rem,10.2vw,3.75rem)}
+  #contact .welcome .intro{font-size:1rem}
+  #contact .sheet{padding:1.46rem 1.18rem 1.27rem;margin-top:3.45rem}
+  #contact .steps{margin-bottom:1rem}
+  #contact .steps button{font-size:.83rem;gap:.36rem}
+  #contact .steps span{width:1.55rem;height:1.55rem;font-size:.76rem}
+  #contact .steps li+li:before{margin:0 .55rem}
+  #contact .sheet h2{font-size:1.65rem;margin-bottom:1.25rem}
+  #contact .fields{grid-template-columns:1fr;gap:1.02rem}
+  .entry label,.interests legend{font-size:.91rem}
+  #contact .entry textarea{height:6.5rem}
+  .options{gap:.4rem}
+  .pick span{font-size:.84rem;min-height:52px;padding:.55rem .53rem;gap:.4rem}
+  #contact .actions{margin-top:1.35rem}
+  #contact .sheet .primary{padding:.8rem 1.1rem;font-size:.91rem}
+  #contact .actions .plan{font-size:.86rem;gap:.23rem}
+  #contact .after{padding-top:1.3rem}
+  #contact .after h2{font-size:2.2rem}
+}
+@media(max-width:370px){
+  #contact .sheet{padding-inline:1rem}
+  #contact .steps button{font-size:.78rem}
+  #contact .steps li+li:before{margin:0 .25rem}
+  .pick span{padding-inline:.39rem;font-size:.78rem;gap:.35rem}
+  .pick i{transform:scale(.84)}
+  #contact .actions .plan svg{display:none}
+  #contact .sheet .primary{padding-inline:.86rem}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#contact *{animation:none!important;transition:none!important}}
