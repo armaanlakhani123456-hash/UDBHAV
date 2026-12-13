@@ -209,7 +209,7 @@ body:has(.pf-modal[open]) {overflow:hidden}
   width:100%;gap:.7rem;padding:1.2rem .4rem 1.2rem 0;color:#34343a;min-height:54px;
   border:0;border-bottom:1px solid #d9d9e0;border-radius:0;background:none;box-shadow:none;backdrop-filter:none;
 }
-.pf-faces button span {letter-spacing:-.035em;font-size:clamp(1.08rem,1.6vw,1.7rem);line-height:1.15}
+.pf-faces button span {letter-spacing:-.035em;font-size:clamp(1.16rem,1.7vw,1.8rem);line-height:1.15}
 .pf-faces button small {color:#585865;font-size:clamp(.8rem,1vw,1rem)}
 .pf-faces button svg {opacity:.38;transform:rotate(-45deg)}
 .pf-type .pf-faces button:is([aria-pressed=true],:hover) {color:var(--blue)}
@@ -221,26 +221,26 @@ body:has(.pf-modal[open]) {overflow:hidden}
   grid-area:1/1;min-height:max(29rem,61cqw);padding:5%;
   display:grid;grid-template-rows:auto 1fr auto;isolation:isolate;position:relative;
 }
-.pf-proof-top {display:flex;justify-content:space-between;gap:1rem;align-items:center;letter-spacing:.055em;text-transform:uppercase;font:500 clamp(.7rem,1.65cqw,.88rem)/1.4 ui-monospace,monospace}
-.pf-sample {display:grid;place-items:center;position:relative;margin:4cqw 0;min-height:32cqw}
+.pf-proof-top {display:flex;justify-content:space-between;gap:1rem;align-items:center;letter-spacing:.055em;text-transform:uppercase;font:500 clamp(.78rem,1.9cqw,.98rem)/1.4 ui-monospace,monospace}
+/* Full-size outlined lettering keeps the original typesetting sharp at any density. */
+.pf-sample {
+  display:grid;grid-template-columns:minmax(0,1fr);place-items:center;
+  position:relative;margin:3.5cqw 0;min-height:max(10rem,45cqw);padding-block:4cqw;
+}
+.pf-sample img {display:block;width:96%;height:auto;max-height:40cqw;object-fit:contain}
+.pf-example.thread .pf-sample img {width:92%}
 .pf-sample:before,.pf-sample:after {content:"";position:absolute;inset:0 0 auto;border-top:1px solid;opacity:.3}
 .pf-sample:after {top:auto;bottom:0}
 .pf-proofs figcaption {font-size:clamp(.94rem,2.35cqw,1.2rem);line-height:1.35;max-width:43ch;min-height:2.7em}
 .pf-example.linen {background:#eeebe5;color:#5a4132}
-.pf-example.linen .pf-cut img {filter:brightness(1.15)}
-.pf-example.linen .pf-cut {mix-blend-mode:multiply}
 .pf-example.thread {
   color:white;background:#251914 url('/portfolio/assets/editions/hausse.webp') center/cover;
   background-blend-mode:multiply;
 }
-.pf-example.thread .pf-cut {box-shadow:0 14px 34px #0004}
 .pf-example.signal {background:radial-gradient(ellipse 65% 32% at 85% 111%,#a74505,transparent),#0b0b0b;color:white}
-.pf-example.signal .pf-cut {filter:invert(1);mix-blend-mode:screen}
 .pf-example.signal .pf-proof-top {color:#ff873b}
 .pf-example.electric {background:#124de5;color:white}
-.pf-example.electric .pf-cut {filter:invert(1);mix-blend-mode:screen}
 .pf-example.arrival {background:#000;color:#fff}
-.pf-example.arrival .pf-cut {transform:scale(1.1)}
 .pf-proofs .pf-example[hidden] {display:grid;visibility:hidden;pointer-events:none}
 .pf-brand .pf-spec {display:block;padding-top:0;border:none}
 .pf-spec .pf-swatch:before {aspect-ratio:3.4}
@@ -300,7 +300,9 @@ body:has(.pf-modal[open]) {overflow:hidden}
   .pf-type .pf-faces button {padding-block:.85rem}
   .pf-faces [aria-pressed=true] svg {transform:rotate(-90deg)}
   .pf-proofs .pf-example {min-height:max(17rem,60cqw);padding:6%}
-  .pf-proofs figcaption {font-size:.9rem}
+  .pf-proofs figcaption {font-size:.95rem}
+  .pf-sample {min-height:max(11rem,51cqw);margin:1rem 0}
+  .pf-sample img {width:100%;max-height:45cqw}
   .pf-spec .pf-swatch:before {aspect-ratio:1.25}
   .pf-spec .pf-swatch span {display:block}
   .pf-spec .pf-swatch small {margin-top:.35rem}
