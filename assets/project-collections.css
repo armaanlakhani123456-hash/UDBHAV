@@ -1,0 +1,204 @@
+/* The covers and browser gallery lead to separate project collections. */
+.pf-kind,.pf-tag,.pf-edition,.pf-controls,.pf-path li>span {
+  font:500 .76rem/1.35 ui-monospace,'SFMono-Regular',Consolas,monospace;
+  text-transform:uppercase;letter-spacing:.075em;
+}
+.pf-kind {display:block;color:var(--blue);margin-bottom:.62rem;font-size:.7rem}
+#portfolio-work:has([value=list]:checked) .pf-kind {display:none}
+.project-detail {background:white;color:#121216}
+.project-detail main {
+  --wash:clamp(34rem,56vw,64rem);
+  background:linear-gradient(180deg,#010e80 0%,#010e80 20%,#95b9fa 46%,#f3f7ff 76%,white 100%) 0 0 / 100% var(--wash) no-repeat;
+}
+.project-detail .hero.individual-hero.pf-header {display:block;min-height:0;height:var(--header);border:0;background:transparent;overflow:visible;z-index:5;color:white}
+.project-detail .pf-header:after {display:none}
+.project-detail .skip {color:white}
+.pf-wrap {width:calc(100% - 2 * var(--margin));max-width:1480px;margin:auto;--gap:clamp(3.6rem,7.5vw,8rem)}
+.pf-wrap :is(h1,h2,h3,p,dl,dd,figure,ol) {margin:0;padding:0}
+.pf-wrap :is(h1,h2,h3) {font-weight:400;letter-spacing:-.05em;line-height:1.05}
+.pf-wrap h2 {font-size:clamp(2rem,3.8vw,4.3rem);text-wrap:balance}
+.pf-wrap p {font-size:clamp(1rem,1.26vw,1.27rem);line-height:1.5;color:#4b4c54;letter-spacing:-.01em}
+.pf-wrap svg {flex:none}
+.pf-wrap :is(a,button,.pf-viewport):focus-visible,.pf-modal button:focus-visible {outline:3px solid #618cf8;outline-offset:4px}
+.pf-wrap button,.pf-modal button {cursor:pointer;color:inherit}
+.pf-trail,.pf-controls,.pf-pagination,.pf-edition,.pf-section-head,.pf-spec dl>div,.pf-guide a span {
+  display:flex;align-items:center;justify-content:space-between;gap:1rem;
+}
+.pf-trail {color:white;padding-block:clamp(.35rem,1vw,1rem) clamp(1.35rem,2vw,2rem);font-size:clamp(.94rem,1.2vw,1.25rem)}
+.pf-trail a,.pf-go,.pf-controls button,.pf-pagination span,.pf-credit {
+  display:inline-flex;align-items:center;gap:.65rem;min-height:44px;
+}
+.pf-trail .pf-switch {font-size:.9em;border:1px solid #ffffff80;border-radius:30px;padding:.5rem 1rem;background:#ffffff10}
+.pf-trail .pf-switch:hover {background:#ffffff30}
+.pf-wrap .pf-pagination {border-top:1px solid #d1d3df;padding-block:2.3rem var(--gap);margin-top:var(--gap);color:var(--blue)}
+.pf-pagination a:first-child,.pf-pagination a:last-child {display:grid;flex:1;font-size:clamp(1.35rem,2.1vw,2.4rem);letter-spacing:-.032em;line-height:1.04}
+.pf-pagination a:last-child {justify-items:end;text-align:right}
+.pf-pagination a:nth-child(2) {font-size:.94rem;text-align:center;min-height:44px;display:grid;place-items:center}
+.pf-pagination span {color:#565865;font-size:.94rem;letter-spacing:0}
+.pf-pagination a:hover,.pf-credit:hover,.pf-controls button:hover {text-decoration:underline;text-underline-offset:.22em}
+
+/* Branding — an open, square-format identity manual. */
+.pf-book {
+  display:grid;grid-template-columns:1fr 1fr;position:relative;width:min(100%,1220px);margin:auto;
+  box-shadow:0 2px #b7b7b4,0 4px #eee,0 5px #bbb,0 7px #fff,0 8px #bbb,0 23px 35px -13px #1e204955;
+  background:#f8f6ef;
+}
+.pf-book:after {content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#0001,transparent 1%,transparent 42%,#0001 48%,#23180738 49.7%,#0005 50%,#0002 50.65%,#fff1 53%,transparent 58%,transparent 99%,#0001)}
+.pf-paper,.pf-cover {min-width:0;position:relative;container-type:inline-size}
+.pf-paper {display:flex;flex-flow:column;justify-content:space-between;padding:7.5%;background:var(--paper,#faf9f4);color:var(--print,#231d19)}
+.pf-paycheck .pf-paper {--paper:#161616;--print:white}
+.pf-foundrizz .pf-paper {--paper:#edf1f6;--print:black}
+.pf-edition {padding-bottom:1em;border-bottom:1px solid currentColor;font-size:clamp(.73rem,2.7cqw,1rem)}
+.pf-paper h1 {font-size:20cqw;letter-spacing:-.068em}
+.pf-foundrizz .pf-paper h1 {font-size:15.75cqw;font-weight:600}
+.pf-paper p {font-size:clamp(.95rem,4.2cqw,1.48rem);margin-top:.7em;color:inherit;line-height:1.26}
+.pf-inks {display:flex;gap:1.2cqw}
+.pf-inks i {width:9.5cqw;aspect-ratio:1;border:1px solid #8884}
+.pf-cover {aspect-ratio:1;overflow:hidden;isolation:isolate}
+.pf-cover img {position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover}
+.pf-cover img+img {position:absolute;inset:50% auto auto 50%;transform:translate(-50%,-50%);width:77%;height:auto;filter:brightness(0) invert(1);object-fit:contain}
+.pf-hausse .pf-cover img+img {mix-blend-mode:screen;filter:none;width:103%}
+.pf-foundrizz .pf-cover img:first-child {filter:brightness(.73)}
+.pf-identity,.pf-spec,.pf-guide,.pf-path {margin-top:var(--gap)}
+.pf-section-head {align-items:flex-start;margin-bottom:clamp(1.8rem,3.5vw,4rem);gap:5vw}
+.pf-section-head h2 {max-width:14ch}
+.pf-section-head p {max-width:49ch;flex:0 0 48%}
+.pf-credit {color:var(--blue);font-size:.86em;display:flex;width:fit-content;margin-top:.25rem}
+.pf-marks,.pf-guide-grid {display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:1.25vw}
+.pf-marks img,.pf-guide-grid img {display:block;width:100%;aspect-ratio:1;object-fit:cover}
+.pf-marks figcaption,.pf-guide-grid span {margin-top:.9rem;color:#595962;font-size:.93rem}
+.pf-foundrizz .pf-marks img {object-fit:contain;background:black}
+.pf-paycheck .pf-marks figure:first-child img {object-fit:cover;background:black}
+.pf-paycheck .pf-marks figure:first-child {grid-column:span 2}
+.pf-paycheck .pf-marks figure:first-child img,.pf-foundrizz .pf-marks img {aspect-ratio:2.04}
+.pf-paycheck .pf-marks figure:nth-child(2) img {border:1px solid #eee}
+.pf-spec {display:grid;grid-template-columns:1fr 1fr;gap:6vw;border-top:1px solid #dedee5;padding-top:3rem}
+.pf-spec h2 {margin-bottom:2rem;font-size:clamp(1.8rem,2.5vw,3rem)}
+.pf-palette {display:flex;gap:.65rem}
+.pf-wrap button.pf-swatch {position:relative;flex:1;min-width:0;padding:0 0 .4rem;text-align:left;background:transparent;border:0;box-shadow:none;border-radius:0;backdrop-filter:none}
+.pf-swatch:before {content:"";display:block;aspect-ratio:1.25;background:var(--tone);border:1px solid #8883;margin-bottom:.9rem}
+.pf-swatch small {display:block;color:#565865;font: .85rem monospace;margin-top:.4rem}
+.pf-swatch svg {position:absolute;top:.6rem;right:.6rem;color:#141414;background:#fff;border-radius:50%;width:28px;height:28px;padding:6px}
+.pf-swatch:hover svg {background:var(--blue);color:white}
+.pf-wrap .pf-feedback {font-size:.86rem;margin-top:1rem}
+.pf-spec dl>div {border-bottom:1px solid #dedee5;padding:1.05rem 0}
+.pf-spec dl>div:first-child {padding-top:0}
+.pf-spec dt {font-size:clamp(1.1rem,1.6vw,1.75rem);letter-spacing:-.025em}
+.pf-spec dd {font-size:.9rem;color:#565865;text-align:right}
+.pf-guide-grid {grid-auto-flow:row;grid-template-columns:repeat(6,minmax(0,1fr));row-gap:2rem}
+.pf-guide-grid a {grid-column:span 2;cursor:zoom-in}
+.pf-guide-grid a:nth-child(-n+2) {grid-column:span 3}
+.pf-guide-grid img {aspect-ratio:16/9;object-fit:contain;outline:1px solid #0001}
+
+/* Websites — interactive browser previews and the visitor journey. */
+.pf-web main {background-image:linear-gradient(180deg,#010e80 0 var(--header),#142da2 calc(var(--header) + 3.6rem),#acc9ff calc(var(--header) + 8rem),white calc(var(--header) + 17rem))}
+.pf-digital {display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:4vw;align-items:center;padding-top:clamp(1.5rem,3vw,4.5rem)}
+.pf-intro {padding-block:2rem}
+.pf-wrap .pf-tag {font:500 clamp(.72rem,1vw,.9rem)/1.4 ui-monospace,monospace;color:var(--blue);letter-spacing:.06em}
+.pf-intro h1 {font-size:clamp(2.7rem,5.25vw,6rem);margin:.28em 0;line-height:1;letter-spacing:-.06em}
+.pf-ambrosia-pharmaceuticals .pf-intro h1 {font-size:min(4.45vw,5rem)}
+.pf-intro p:not(.pf-tag) {max-width:38ch;color:#333540}
+.pf-go {margin-top:1.85rem;background:var(--blue);color:white;border-radius:3rem;padding:.85rem 1.3rem;font-size:1rem;min-height:52px}
+.pf-go:hover {background:#0925b7}
+.pf-browser {border:1px solid #fff8;border-radius:clamp(.6rem,1.3vw,1.2rem);box-shadow:0 20px 40px -14px #0b144035,0 1px 3px #08175626;overflow:hidden;background:white;container-type:inline-size}
+.pf-chrome {position:relative;display:flex;align-items:center;justify-content:center;background:linear-gradient(#fafafa,#e6e7ee);height:clamp(42px,7cqw,54px)}
+.pf-chrome i {position:absolute;left:6%;background:#b2b4bd;width:clamp(5px,1.15cqw,10px);aspect-ratio:1;border-radius:50%;box-shadow:-1.85cqw 0 #b2b4bd,1.85cqw 0 #b2b4bd}
+.pf-chrome span {width:58%;text-align:center;background:white;color:#484958;border-radius:.4rem;font-size:clamp(.7rem,2cqw,.87rem);padding:.34rem .1rem}
+.pf-chrome a {display:grid;place-items:center;width:44px;height:100%;position:absolute;right:1%;color:#21253a}
+.pf-viewport {aspect-ratio:1.48;overflow:auto;scrollbar-width:thin;scrollbar-color:#858a9d #f5f5fa}
+.pf-viewport img {display:block;width:100%;height:auto}
+.pf-wrap .pf-viewport:focus-visible {outline-offset:-4px}
+.pf-controls {margin-top:.9rem;font-size:.72rem;color:#555766}
+.pf-wrap .pf-controls button {border:0;background:transparent;box-shadow:none;padding:0;font:400 .92rem var(--font);letter-spacing:0;color:var(--blue);backdrop-filter:none}
+.pf-controls button[hidden] {display:none}
+.pf-controls button.up svg {transform:rotate(180deg)}
+.pf-path {padding-top:clamp(2.4rem,5vw,5rem);border-top:1px solid #dedee5}
+.pf-path h2 {margin:1rem 0 3rem;max-width:24ch}
+.pf-path ol {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4%;list-style:none}
+.pf-path li>span {display:flex;align-items:center;gap:1.25rem;color:var(--blue)}
+.pf-path li>span:after {content:"";height:1px;flex:1;background:#c7cce4}
+.pf-path h3 {margin:1.25rem 0 .75rem;font-size:clamp(1.55rem,2vw,2.3rem);letter-spacing:-.035em}
+.pf-path li p {font-size:clamp(1rem,1.15vw,1.18rem)}
+.pf-map {width:100%;aspect-ratio:1.6;display:flex;flex-direction:column;justify-content:space-between;padding:6%;color:white;background:radial-gradient(#fff2 1px,transparent 1px) 0 0/14px 14px,#161412;font:2cqw monospace}
+.pf-map-title {display:flex;justify-content:space-between}
+.pf-map-title span:first-child {font:600 3cqw var(--font)}
+.pf-map-foot {color:#ff9854}
+.pf-tree {text-align:center;position:relative}
+.pf-tree div {display:flex;justify-content:space-around;position:relative;padding-top:5cqw}
+.pf-tree div:before {content:"";position:absolute;inset:0 16.66% auto;border:1px solid #ff954f;border-bottom:0;height:5cqw}
+.pf-tree div:after {content:"";position:absolute;bottom:100%;left:50%;height:5cqw;width:1px;background:#ff954f}
+.pf-tree span,.pf-tree strong {display:inline-block;width:29%;background:#242222;border:1px solid #ffffff60;padding:2.4cqw 0;font:400 2.7cqw var(--font);border-radius:1cqw}
+.pf-tree strong {background:#f97316;color:black;margin-bottom:5cqw}
+.web-paycheck .web-browser {container-type:inline-size}
+.pf-modal {max-width:min(96vw,1440px);max-height:94svh;border:0;padding:0;background:#fff;overscroll-behavior:contain}
+.pf-modal::backdrop {background:#020722d9}
+.pf-modal[open] {display:flex;flex-direction:column;overflow:hidden;width:fit-content}
+.pf-modal form span {margin-right:auto}
+.pf-modal form button {flex:none}
+.pf-modal form {font-size:.92rem}
+.pf-viewer {overflow:auto;min-height:0;max-width:100%}
+.pf-modal img {display:block;width:100%;max-width:100%;height:auto;cursor:zoom-in}
+.pf-zoomed img {width:200%;max-width:none;cursor:zoom-out}
+.pf-zoomed .pf-plus {display:none}
+.pf-marks a {display:block;position:relative;cursor:zoom-in}
+.pf-marks svg {position:absolute;bottom:.55rem;right:.55rem;background:white;color:#151515;padding:6px;border-radius:50%;height:30px;width:30px}
+.pf-marks a:hover svg {color:white;background:var(--blue)}
+.pf-modal form {display:flex;justify-content:space-between;align-items:center;padding:.25rem .5rem .25rem 1rem;color:#121216;background:#fff;gap:.35rem}
+.pf-modal button {width:44px;height:44px;display:grid;place-items:center;border:none;box-shadow:none}
+body:has(.pf-modal[open]) {overflow:hidden}
+@media(max-width:950px) {
+  .pf-digital {grid-template-columns:1fr;gap:0;padding-top:0}
+  .pf-web main {background-size:100% 24rem}
+  .pf-intro {padding:3rem 0 2rem}
+  .pf-intro p:not(.pf-tag) {max-width:52ch}
+  .pf-intro h1,.pf-ambrosia-pharmaceuticals .pf-intro h1 {font-size:clamp(2.65rem,7.8vw,4.4rem)}
+  .pf-ambrosia-pharmaceuticals .pf-intro h1 {max-width:10ch}
+  .pf-spec {grid-template-columns:1fr;gap:2.5rem}
+  .pf-path ol {grid-template-columns:1fr;gap:2rem}
+  .pf-marks,.pf-guide-grid {gap:1rem}
+}
+@media(max-width:700px) {
+  .pf-trail {gap:.3rem;font-size:.84rem;padding:0 0 1rem}
+  .pf-trail .pf-switch {padding:.4rem .7rem;font-size:.8rem}
+  .pf-trail a {gap:.35rem}
+  .pf-trail svg {width:15px}
+  .pf-wrap {width:calc(100% - 2.25rem)}
+  .pf-book {grid-template-columns:1fr;width:min(100%,470px)}
+  .pf-book:after {background:linear-gradient(#0001,transparent 2%,transparent 97%,#0001)}
+  .pf-paper {padding:6.5%;gap:1.6rem}
+  .pf-paper h1 {font-size:16cqw}
+  .pf-paper p {margin-top:.4em}
+  .pf-edition {font-size:.68rem}
+  .pf-inks {display:none}
+  .pf-cover {aspect-ratio:1.35}
+  .pf-cover img+img {width:69%}
+  .pf-section-head {flex-direction:column;gap:1.2rem}
+  .pf-section-head p {flex:auto}
+  .pf-spec {padding-top:2rem}
+  .pf-spec h2 {margin-bottom:1.4rem}
+  .pf-marks,.pf-guide-grid {grid-auto-flow:row;grid-template-columns:1fr 1fr;gap:1.4rem .65rem}
+  .pf-marks figure:first-child,.pf-foundrizz .pf-marks figure,.pf-guide-grid a:first-child {grid-column:1/-1}
+  .pf-marks figure:first-child img {aspect-ratio:1.65}
+  .pf-guide .pf-guide-grid a:not(:first-child) {grid-column:auto}
+  .pf-guide-grid a span,.pf-marks figcaption {font-size:.79rem;margin-top:.6rem}
+  .pf-swatch {font-size:.82rem}
+  .pf-swatch small {font-size:.73rem}
+  .pf-web main {background-size:100% 20rem;background-image:linear-gradient(#010e80 0 var(--header),#142da2 calc(var(--header) + 2.5rem),#c4d9ff calc(var(--header) + 6rem),white calc(var(--header) + 11rem))}
+  .pf-intro {padding:3.3rem 0 2rem}
+  .pf-ambrosia-pharmaceuticals .pf-intro h1 {font-size:10.3vw}
+  .pf-go {min-height:48px;font-size:.94rem;margin-top:1.35rem}
+  .pf-viewport {aspect-ratio:1.06}
+  .pf-controls {font-size:.62rem;gap:.2rem;margin-top:.4rem}
+  .pf-wrap .pf-controls button {font-size:.85rem}
+  .pf-wrap .pf-pagination {display:grid;grid-template-columns:1fr 1fr;align-items:start;padding-top:1rem}
+  .pf-pagination a:nth-child(2) {grid-area:2/1/3/3}
+  .pf-pagination a:first-child,.pf-pagination a:last-child {font-size:clamp(.93rem,4vw,1.35rem);overflow-wrap:anywhere}
+  .pf-section-head h2 {max-width:18ch}
+}
+@media(prefers-reduced-motion:no-preference) {
+  .pf-book,.pf-preview {animation:pf-arrive .65s cubic-bezier(.22,.7,.14,1) both}
+  .pf-wrap a svg {transition:translate .2s}
+  .pf-switch:hover svg {translate:3px 0}
+  .pf-go:hover svg {translate:2px -2px}
+  @keyframes pf-arrive {from{opacity:0;transform:translateY(16px)}}
+}
