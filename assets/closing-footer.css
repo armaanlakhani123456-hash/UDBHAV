@@ -1,0 +1,78 @@
+/* Shared closing block. The link groups below it retain their page styles. */
+footer.site-footer {
+  --night:#000636;
+  isolation:isolate;
+  background:linear-gradient(white 0 44%,var(--night) 59%);
+  color:#fff;
+  padding-top:0;
+}
+footer.site-footer .footer-top {
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  margin:0 calc(-1 * var(--margin));
+  padding:clamp(3.5rem,5vw,6rem) 1rem 0;
+  gap:clamp(1.5rem,2vw,2.3rem);
+  background:white;
+}
+.site-footer .footer-top h2 {
+  font:400 clamp(2rem,4.85vw,6rem)/1.03 var(--font);
+  color:#0a0a0a;
+  letter-spacing:-.055em;
+  margin:0;
+  max-width:none;
+}
+.site-footer .footer-top h2 span {display:block;color:#010e80}
+footer.site-footer .footer-top a {
+  display:inline-flex;align-items:center;justify-content:center;gap:.85rem;
+  min-height:52px;padding:.85rem 1.55rem;
+  color:white;background:#010e80;
+  border:0;border-radius:3rem;
+  letter-spacing:-.01em;font-size:clamp(.93rem,1.1vw,1.12rem);line-height:1.25;
+  transition:background .25s;
+}
+.site-footer .footer-top a:hover {background:#001cb5}
+.site-footer .footer-top a:focus-visible {outline-color:#010e80}
+.site-footer .footer-top svg {flex:none;transition:transform .24s ease}
+.site-footer .footer-top a:hover svg {transform:translateX(3px)}
+.footer-sky {
+  position:relative;
+  margin:0 calc(-1 * var(--margin));
+  padding:clamp(7.4rem,10.5vw,15rem) var(--margin) clamp(1.8rem,2.5vw,4rem);
+  background:
+    radial-gradient(ellipse 80% 53% at 50% 0%,#fff 14%,#ffffff88 44%,transparent 90%),
+    linear-gradient(180deg,white 0%,#cddffe 12%,#608fee 26%,#123cbf 41%,#010e80 60%,var(--night) 100%);
+}
+.footer-ascii {position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+footer.site-footer .footer-wordmark {
+  height:auto;width:100%;margin:0;
+  position:relative;color:white;
+}
+.footer-wordmark svg {display:block;width:100%;height:auto;overflow:visible}
+.footer-wordmark text {font:400 295px var(--font);letter-spacing:-.042em}
+.footer-trust,.footer-trust>div {display:flex;align-items:center;gap:1.4rem;flex-wrap:wrap}
+.footer-trust {
+  justify-content:space-between;
+  font-size:clamp(.875rem,1.08vw,1.1rem);
+  padding:0 0 1.1rem;
+}
+.footer-trust span {color:#c2d1fe}
+.footer-trust a {display:inline-flex;align-items:center;min-height:44px;color:inherit}
+.footer-trust a:hover {text-decoration:underline;text-underline-offset:.3em}
+.footer-trust a[href^="mailto"] {font-size:1.18em;letter-spacing:-.02em}
+@media(max-width:700px) {
+  .site-footer .footer-top h2 {font-size:clamp(1.65rem,8.85vw,3.4rem)}
+  footer.site-footer .footer-top a {padding:.75rem 1.05rem;gap:.5rem;min-height:48px;font-size:clamp(.83rem,3.6vw,.96rem)}
+  .footer-sky {padding-top:clamp(6rem,19vw,8.5rem);padding-bottom:1.55rem}
+  .footer-trust {display:block;font-size:.82rem;padding-bottom:.65rem}
+  .footer-trust>div {gap:0 1.25rem}
+  .footer-trust>div:first-child {justify-content:space-between;gap:0 .45rem}
+  .footer-trust a {min-height:40px}
+  .footer-trust span {font-size:.91em}
+}
+@media(prefers-reduced-motion:reduce) {
+  .site-footer .footer-top a,.site-footer .footer-top svg {transition:none}
+  .site-footer .footer-top a:hover svg {transform:none}
+}
