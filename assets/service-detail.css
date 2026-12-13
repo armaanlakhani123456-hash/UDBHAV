@@ -45,13 +45,6 @@
 #detail .scope {padding-top:clamp(2rem,4vw,5rem)}
 #detail .brief>p:not(.kicker) {margin-top:1.5rem;max-width:43ch}
 #detail .brief {position:sticky;top:10vh}
-#detail .work-sample {
-  display:flex;gap:1.1rem;margin-top:2rem;color:var(--blue);font-size:1.15rem;
-  border-top:1px solid var(--rule);padding-top:1.5rem;max-width:25rem;
-}
-.work-sample img {width:6.2rem;height:4.5rem;object-fit:cover;border-radius:6px}
-.work-sample small {display:block;font-size:.9rem;margin-top:.32rem;color:var(--copy)}
-.work-sample svg {margin-left:auto}
 #detail details {border-top:1px solid var(--rule)}
 #detail details:last-child {border-bottom:1px solid var(--rule)}
 #detail summary {
