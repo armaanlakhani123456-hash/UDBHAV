@@ -15,7 +15,7 @@
 .pm-cover {position:relative;isolation:isolate;display:flex;flex-direction:column;background:#1c347a;color:#fff;overflow:hidden;border-radius:1.15rem}
 .pm-card-top,.pm-bottom,.pm-bottom span:last-child,.pm-kpi,.pm-cta,.pm-nav,.pm-nav a,.pm-next {display:flex;align-items:center;justify-content:space-between;gap:.65rem}
 .pm-card-top .pm-label {color:#fff}
-.pm-open {border-radius:50%;width:2.85rem;height:2.85rem;display:grid;place-items:center;border:1px solid #fff9;background:#020e5440;transform:rotate(-45deg);transition:.35s}
+.pm-open {border-radius:50%;width:2.85rem;height:2.85rem;display:grid;place-items:center;border:1px solid #fff9;background:#020e5440;transform:rotate(-45deg);transition:transform .16s,background-color .16s}
 .pm-card h3 {font:400 clamp(2.1rem,3.6vw,3.9rem)/1.04 var(--font);letter-spacing:-.052em;margin:.35em 0 auto}
 .pm-kpi {align-items:end;margin:2.5rem 0 1.4rem}
 .pm-stat {display:flex;align-items:baseline;gap:.055em;font:400 clamp(3.9rem,6.4vw,7.3rem)/.92 var(--font);letter-spacing:-.068em;font-variant-numeric:tabular-nums}
@@ -124,13 +124,13 @@ body.project-detail.pm-detail main {background:linear-gradient(180deg,#010e80 0,
   color:white;overflow:hidden;border-radius:10px 6px 6px 10px;
   box-shadow:0 2px 0 #909cca,0 4px 0 #313e74,0 6px 0 #151b42,0 16px 20px -10px #000a;
   background:#082676;
-  transition:flex-grow .7s cubic-bezier(.22,.8,.2,1),box-shadow .4s;
+  contain:layout paint;
 }
 .pm-card.is-active {flex-grow:4.4}
 .pm-card:before,.pm-card:after {content:"";position:absolute;inset:0;pointer-events:none}
 .pm-card:before {
   background:linear-gradient(90deg,#0005,transparent 20%),linear-gradient(150deg,#000b33d9,#0b207099 51%,#000c34ed);
-  transition:opacity .4s;
+  transition:opacity .14s;
 }
 .pm-card:after {
   border-radius:inherit;
@@ -142,7 +142,7 @@ body.project-detail.pm-detail main {background:linear-gradient(180deg,#010e80 0,
 .pm-spine {
   position:absolute;inset:0;display:flex;flex-direction:column;
   align-items:center;justify-content:space-between;
-  padding:1.75rem 0 1.75rem 10px;transition:opacity .22s .22s;
+  padding:1.75rem 0 1.75rem 10px;transition:opacity .12s;
 }
 .pm-spine span:first-child,.pm-position span:first-child {
   font:400 .84rem/1 ui-monospace,monospace;letter-spacing:.08em;color:#c1d5ff;
@@ -152,10 +152,10 @@ body.project-detail.pm-detail main {background:linear-gradient(180deg,#010e80 0,
 .pm-face {
   position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;
   padding:clamp(1.65rem,2.65vw,3.2rem);padding-left:clamp(2.1rem,3.6vw,4rem);
-  opacity:0;visibility:hidden;translate:0 8px;transition:none;
+  opacity:0;visibility:hidden;translate:0 4px;transition:none;
 }
 .pm-card.is-active .pm-spine {opacity:0;transition-delay:0s}
-.pm-card.is-active .pm-face {visibility:visible;opacity:1;translate:0 0;transition:opacity .36s .26s,translate .5s .24s,visibility 0s .26s}
+.pm-card.is-active .pm-face {visibility:visible;opacity:1;translate:0 0;transition:translate .15s ease-out}
 .pm-face h3,.pm-face .pm-bottom {white-space:nowrap}
 .pm-face h3 {line-height:1.14;font-size:clamp(2.4rem,4.5vw,4.8rem)}
 .pm-face .pm-kpi {margin-top:1rem}
@@ -182,7 +182,7 @@ body.project-detail.pm-detail main {background:linear-gradient(180deg,#010e80 0,
     overscroll-behavior-x:contain;scroll-padding-inline:var(--trim);
   }
   .pm-grid::-webkit-scrollbar {display:none}
-  .pm-grid .pm-card {flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always}
+  .pm-grid .pm-card {flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:normal}
   .pm-grid .pm-card:before,.pm-spine {display:none}
   .pm-grid .pm-card .pm-face {opacity:1;visibility:visible;translate:0;transition:none;padding:1.3rem 1.12rem 1.3rem 1.85rem}
   .pm-face .pm-bottom {font-size:clamp(.78rem,3.4vw,.95rem);gap:.25rem}
@@ -217,7 +217,7 @@ body.project-detail.pm-detail main {background:linear-gradient(180deg,#010e80 0,
 }
 .pm-card .pm-art img {
   width:51%;height:67%;top:18%;right:1%;
-  transform:translateY(calc(var(--lift,0px) * .35));transition:transform .32s ease,opacity .3s;
+  filter:none;transition:opacity .14s;
 }
 .pm-card .pm-art::after {
   content:"";position:absolute;inset:0;

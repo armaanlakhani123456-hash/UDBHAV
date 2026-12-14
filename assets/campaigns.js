@@ -9,21 +9,30 @@
     const mobile = matchMedia('(max-width:760px)');
     let active = 0;
     const format = n => String(n).padStart(2, '0');
-    const offset = n => cards[n].offsetLeft - cards[0].offsetLeft;
+    // Measure once per resize. Scrolling only needs the current scroll position.
+    let stride = 0, scrollFrame = 0;
+    function measure() {
+      stride = cards[1].offsetLeft - cards[0].offsetLeft;
+      if (mobile.matches) grid.scrollLeft = active * stride;
+    }
+    measure();
+    new ResizeObserver(measure).observe(grid);
     function select(index, scroll = true) {
-      active = (index + cards.length) % cards.length;
-      cards.forEach((card, i) => card.classList.toggle('is-active',i === active));
-      counter.textContent = format(active+1) + ' / ' + format(cards.length);
-      title.textContent = cards[active].querySelector('h3').textContent;
-      if (mobile.matches && scroll) {
-        grid.scrollTo({left:offset(active),behavior:motion.matches?'smooth':'instant'});
+      const target = (index + cards.length) % cards.length;
+      if (active !== target) {
+        cards[active].classList.remove('is-active');
+        active = target;
+        cards[active].classList.add('is-active');
+        counter.textContent = format(active+1) + ' / ' + format(cards.length);
+        title.textContent = cards[active].querySelector('h3').textContent;
       }
+      if (mobile.matches && scroll) grid.scrollTo({left:active * stride, behavior:'instant'});
     }
     prev.addEventListener('click',()=>select(active-1));
     next.addEventListener('click',()=>select(active+1));
     cards.forEach((card,i)=>{
       let firstTap=false;
-      card.addEventListener('pointermove',e=>{
+      card.addEventListener('pointerenter',e=>{
         if (!mobile.matches && e.pointerType==='mouse' && i!==active) select(i);
       });
       card.addEventListener('pointerdown',e=>{
@@ -42,40 +51,23 @@
       });
     });
     grid.addEventListener('scroll',()=>{
-      if(!mobile.matches)return;
-      const nearest=cards.reduce((best,card,i)=>
-        Math.abs(grid.scrollLeft-offset(i))<Math.abs(grid.scrollLeft-offset(best))?i:best,0);
-      if(active!==nearest)select(nearest,false);
+      if (!mobile.matches || scrollFrame || !stride) return;
+      scrollFrame = requestAnimationFrame(() => {
+        scrollFrame = 0;
+        if (mobile.matches) select(Math.max(0, Math.min(cards.length-1, Math.round(grid.scrollLeft/stride))), false);
+      });
     },{passive:true});
-    mobile.addEventListener('change',()=>select(active));
+
+    // Typeset the decorative wave once, independent of the pointer.
     const wave = document.querySelector('.pm-ascii');
-    let frame;
-    function draw(x) {
-      const rows = Array.from({length:27},()=>Array(98).fill(' '));
-      for(let c=0;c<98;c++) {
-        for(let k=0;k<12;k++) {
-          const y = Math.round(13 + 6 * Math.sin(c*.087 + x + k*.15) + (k-6)*1.04);
-          rows[y][c] = '··+//+::++··'[k];
-        }
+    const rows = Array.from({length:27},()=>Array(98).fill(' '));
+    for(let c=0;c<98;c++) {
+      for(let k=0;k<12;k++) {
+        const y = Math.round(13 + 6 * Math.sin(c*.087 + k*.15) + (k-6)*1.04);
+        rows[y][c] = '··+//+::++··'[k];
       }
-      wave.textContent=rows.map(row=>row.join('')).join('\n');
     }
-    draw(0);
-    grid.closest('section').addEventListener('pointermove',e=>{
-      if (!motion.matches || e.pointerType==='touch' || frame) return;
-      frame=requestAnimationFrame(()=>{
-        draw(e.clientX/innerWidth*1.25);
-        frame=0;
-      });
-    },{passive:true});
-    cards.forEach(card=>{
-      card.addEventListener('pointermove',e=>{
-        if (!motion.matches || e.pointerType==='touch') return;
-        const rect=card.getBoundingClientRect();
-        card.style.setProperty('--lift', ((e.clientY-rect.top)/rect.height-.5)*20+'px');
-      });
-      card.addEventListener('pointerleave',()=>card.style.removeProperty('--lift'));
-    });
+    wave.textContent=rows.map(row=>row.join('')).join('\n');
   }
 
   if (motion.matches && 'IntersectionObserver' in window) {
@@ -86,12 +78,13 @@
         observer.unobserve(area);
         area.classList.add('pm-drawn');
         const number=area.querySelector('[data-pm-count]');
+        if (!number) continue;
         const original=number.textContent;
         const target=Number(original);
         if(!Number.isFinite(target)) continue;
         const start=performance.now();
         function tick(time) {
-          const t=Math.min(1,Math.max(0,(time-start)/900));
+          const t=Math.min(1,Math.max(0,(time-start)/320));
           if(t===1 || !motion.matches){number.textContent=original;return}
           number.textContent=Math.round(target*(1-(1-t)**3));
           requestAnimationFrame(tick);
@@ -99,7 +92,7 @@
         requestAnimationFrame(tick);
       }
     },{threshold:.15});
-    document.querySelectorAll('.pm-card,.pm-cover,.pm-report').forEach(area=>observer.observe(area));
+    document.querySelectorAll('.pm-cover,.pm-report').forEach(area=>observer.observe(area));
   }
 
   const form=document.querySelector('.pm-calc');
