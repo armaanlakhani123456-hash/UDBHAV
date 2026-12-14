@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="576" height="576" viewBox="0 0 576 576">
+<defs><linearGradient id="ink" gradientUnits="userSpaceOnUse" x1="228" y1="92" x2="352" y2="559"><stop stop-color="#fff"/><stop offset=".51" stop-color="#d2eeff"/><stop offset="1" stop-color="#679dff"/></linearGradient></defs>
+<g xml:space="preserve" font-family="Courier New,monospace" font-size="12" font-weight="bold" fill="url(#ink)">
+<text x="88" y="89" textLength="32" lengthAdjust="spacingAndGlyphs">xxxx</text>
+<text x="456" y="89" textLength="32" lengthAdjust="spacingAndGlyphs">####</text>
+<text x="72" y="102" textLength="88" lengthAdjust="spacingAndGlyphs">xxxxxxxxxxx</text>
+<text x="416" y="102" textLength="88" lengthAdjust="spacingAndGlyphs">###########</text>
+<text x="56" y="115" textLength="136" lengthAdjust="spacingAndGlyphs">xxxxxxxxxxxxxxxxx</text>
+<text x="384" y="115" textLength="136" lengthAdjust="spacingAndGlyphs">#################</text>
+<text x="48" y="128" textLength="176" lengthAdjust="spacingAndGlyphs">xxxxxxxxxxxxxxxxxxxxxx</text>
+<text x="352" y="128" textLength="176" lengthAdjust="spacingAndGlyphs">######################</text>
+<text x="32" y="141" textLength="224" lengthAdjust="spacingAndGlyphs">xxxxxxxxxxxxxxxxxxxxxxxxxxxx</text>
+<text x="320" y="141" textLength="224" lengthAdjust="spacingAndGlyphs">############################</text>
+<text x="16" y="154" textLength="544" lengthAdjust="spacingAndGlyphs">xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx##################################</text>
+<text x="32" y="167" textLength="512" lengthAdjust="spacingAndGlyphs">xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx....##############################</text>
+<text x="64" y="180" textLength="448" lengthAdjust="spacingAndGlyphs">xxxxxxxxxxxxxxxxxxxxxxxxx......#########################</text>
+<text x="96" y="193" textLength="384" lengthAdjust="spacingAndGlyphs">xxxxxxxxxxxxxxxxxxx::......::###################</text>
+<text x="128" y="206" textLength="320" lengthAdjust="spacingAndGlyphs">xxxxxxxxxxxxxx:::......:::##############</text>
+<text x="120" y="219" textLength="336" lengthAdjust="spacingAndGlyphs">+++++xxxxxxxx:::::......:::::########+++++</text>
+<text x="96" y="232" textLength="384" lengthAdjust="spacingAndGlyphs">@++++++++:::xxx::::::......::::::###:::++++++++%</text>
+<text x="80" y="245" textLength="416" lengthAdjust="spacingAndGlyphs">@@@@@@@++++::::::::::::......::::::::::::++++%%%%%%%</text>
+<text x="72" y="258" textLength="432" lengthAdjust="spacingAndGlyphs">@@@@@@@@@@@@::::::::::::......::::::::::::%%%%%%%%%%%%</text>
+<text x="56" y="271" textLength="464" lengthAdjust="spacingAndGlyphs">@@@@@@@@@@@@@@@@@:::::::::......:::::::::%%%%%%%%%%%%%%%%%</text>
+<text x="48" y="284" textLength="480" lengthAdjust="spacingAndGlyphs">@@@@@@@@@@@@@@@@@@@@@@:::::......:::::%%%%%%%%%%%%%%%%%%%%%%</text>
+<text x="32" y="297" textLength="512" lengthAdjust="spacingAndGlyphs">@@@@@@@@@@@@@@@@@@@@@@@@@@@::......::%%%%%%%%%%%%%%%%%%%%%%%%%%%</text>
+<text x="24" y="310" textLength="528" lengthAdjust="spacingAndGlyphs">@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@..%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%</text>
+<text x="16" y="323" textLength="544" lengthAdjust="spacingAndGlyphs">@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@%+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%</text>
+<text x="48" y="336" textLength="480" lengthAdjust="spacingAndGlyphs">@@@@@@@@@@@@@@@@@@@@@@@@@@@@X%++%%%%%%%%%%%%%%%%%%%%%%%%%%%%</text>
+<text x="72" y="349" textLength="432" lengthAdjust="spacingAndGlyphs">@@@@@@@@@@@@@@@@@@@@@@@%XX%++++%%%%%%%%%%%%%%%%%%%%%%%</text>
+<text x="96" y="362" textLength="384" lengthAdjust="spacingAndGlyphs">X@@@@@@@@@@@@@@@@@@X%XX%+++++%%%%%%%%%%%%%%%%%%:</text>
+<text x="96" y="375" textLength="384" lengthAdjust="spacingAndGlyphs">XXxX@@@@@@@@@@@@@@XX%XX%++++++%%%%%%%%%%%%%%::+:</text>
+<text x="96" y="388" textLength="384" lengthAdjust="spacingAndGlyphs">XXxXXxXX@@@@@@@@XXXXXXX%++++:++:%%%%%%%%::+:::+:</text>
+<text x="96" y="401" textLength="40" lengthAdjust="spacingAndGlyphs">XXxXX</text>
+<text x="152" y="401" textLength="328" lengthAdjust="spacingAndGlyphs">XxxX@@@@XXXXXXXX%++++:++:+%%%%::+::+:::::</text>
+<text x="96" y="414" textLength="40" lengthAdjust="spacingAndGlyphs">XxxXX</text>
+<text x="160" y="414" textLength="320" lengthAdjust="spacingAndGlyphs">||XXxXXxXXXXXXXX+:++:++:++::+::+::::::::</text>
+<text x="96" y="427" textLength="40" lengthAdjust="spacingAndGlyphs">xxxxX</text>
+<text x="160" y="427" textLength="320" lengthAdjust="spacingAndGlyphs">|||||XXxXXxXXXXX+:++:++::+::+::+::::::::</text>
+<text x="120" y="440" textLength="32" lengthAdjust="spacingAndGlyphs">xXxx</text>
+<text x="160" y="440" textLength="296" lengthAdjust="spacingAndGlyphs">||||||||XXxXXXXX::++:++::+::+::::::::</text>
+<text x="144" y="453" textLength="88" lengthAdjust="spacingAndGlyphs">xXxx|||||||</text>
+<text x="240" y="453" textLength="192" lengthAdjust="spacingAndGlyphs">xXXxXX::+::++::+::::::::</text>
+<text x="168" y="466" textLength="64" lengthAdjust="spacingAndGlyphs">xXxx||||</text>
+<text x="240" y="466" textLength="168" lengthAdjust="spacingAndGlyphs">xXXxxX::+::::::::::::</text>
+<text x="192" y="479" textLength="40" lengthAdjust="spacingAndGlyphs">xXxx|</text>
+<text x="240" y="479" textLength="144" lengthAdjust="spacingAndGlyphs">xxXxxX::+:::::::::</text>
+<text x="216" y="492" textLength="144" lengthAdjust="spacingAndGlyphs">xxXxxXxxX:::::::::</text>
+<text x="240" y="505" textLength="96" lengthAdjust="spacingAndGlyphs">xxXxxX::::::</text>
+<text x="264" y="518" textLength="48" lengthAdjust="spacingAndGlyphs">xxX:::</text>
+</g></svg>

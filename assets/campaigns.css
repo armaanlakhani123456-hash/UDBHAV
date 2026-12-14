@@ -13,13 +13,6 @@
 .pm-intro .pm-ascii {position:absolute;right:-11vw;top:50%;transform:translateY(-50%);z-index:-1;font:600 clamp(9px,.82vw,14px)/.92 monospace;color:#7eb5ff;mask-image:linear-gradient(to right,transparent,#000 44%,#000 80%,transparent);pointer-events:none;user-select:none}
 .pm-note {font:400 .86rem/1.5 var(--font);color:#ffdda7;border-left:2px solid #ffc979;padding-left:.75rem;margin:1.65rem 0}
 .pm-cover {position:relative;isolation:isolate;display:flex;flex-direction:column;background:#1c347a;color:#fff;overflow:hidden;border-radius:1.15rem}
-.pm-photo,.pm-photo img,.pm-photo:after {position:absolute;inset:0;width:100%;height:100%}
-.pm-photo {z-index:-1;overflow:hidden;background:#324da6;isolation:isolate}
-.pm-photo img {object-fit:cover;mix-blend-mode:luminosity;opacity:.88;transition:transform .8s cubic-bezier(.2,.65,.3,1),opacity .6s}
-.pm-photo:after {content:'';background:linear-gradient(0deg,#02071bf7 0%,#020925aa 38%,transparent 85%),linear-gradient(110deg,#021047db,#08124465 50%,#10289b12)}
-[data-sector="immigration"] .pm-photo img {object-position:50% 56%;transform-origin:65% 55%}
-[data-sector="fashion-apparel"] .pm-photo img {object-position:50% 10%;transform-origin:65% 30%}
-[data-sector="e-commerce"] .pm-photo img {object-position:center 68%}
 .pm-card-top,.pm-bottom,.pm-bottom span:last-child,.pm-kpi,.pm-cta,.pm-nav,.pm-nav a,.pm-next {display:flex;align-items:center;justify-content:space-between;gap:.65rem}
 .pm-card-top .pm-label {color:#fff}
 .pm-open {border-radius:50%;width:2.85rem;height:2.85rem;display:grid;place-items:center;border:1px solid #fff9;background:#020e5440;transform:rotate(-45deg);transition:.35s}
@@ -37,7 +30,6 @@
 .pm-cta a {display:inline-flex;align-items:center;justify-content:center;gap:1rem;color:var(--blue);background:white;border-radius:30px;min-height:3.5rem;padding:.85rem 1.5rem;flex:none;letter-spacing:-.02em;transition:background .2s}
 .pm-cta a:hover {background:#d3e3ff}
 @media(hover:hover) {
- .pm-card.is-active:is(:hover,:focus-visible) .pm-photo img {transform:scale(1.055);opacity:1}
  .pm-card.is-active:is(:hover,:focus-visible) .pm-open {background:white;transform:rotate(0);color:var(--blue)}
  .pm-card:hover .pm-bottom svg {transform:translateX(4px)}
 }
@@ -53,8 +45,6 @@ body.project-detail.pm-detail main {background:linear-gradient(180deg,#010e80 0,
 .pm-nav span {font-size:.9rem;font-variant-numeric:tabular-nums}
 .pm-cover {flex-direction:row;justify-content:space-between;align-items:end;gap:1.5rem;padding:clamp(2rem,4.5vw,5rem);min-height:clamp(390px,38vw,620px)}
 .pm-cover .pm-label {color:#eef4ff}
-.pm-cover .pm-photo img {width:75%;left:auto}
-.pm-cover .pm-photo:after {background:linear-gradient(90deg,#020d41 0%,#020d41ef 25%,#020d4122 90%),linear-gradient(0deg,#030d39ee,#08114144 72%,transparent)}
 .pm-hero {max-width:68%;font-size:clamp(1rem,1.3vw,1.35rem)}
 .pm-hero h1 {font:400 clamp(3rem,5.5vw,6rem)/1.03 var(--font);letter-spacing:-.059em;margin:.3em 0;text-wrap:balance}
 .pm-cover-stat {flex:none;width:25%}
@@ -102,8 +92,6 @@ body.project-detail.pm-detail main {background:linear-gradient(180deg,#010e80 0,
  .pm-card-top .pm-label {font-size:.7rem}
  .pm-open {width:2.5rem;height:2.5rem;flex:none}
  .pm-cover {flex-direction:column;align-items:start;gap:3rem;padding:2rem 1.45rem;min-height:480px}
- .pm-cover .pm-photo img {width:100%}
- .pm-cover .pm-photo:after {background:linear-gradient(0deg,#020b33ee,#010c4b45 50%,#020b33d6)}
  .pm-hero {max-width:100%}
  .pm-cover h1 {font-size:clamp(2.35rem,9vw,4rem)}
  .pm-cover-stat {width:100%}
@@ -151,9 +139,6 @@ body.project-detail.pm-detail main {background:linear-gradient(180deg,#010e80 0,
 }
 .pm-card.is-active:before {opacity:0}
 .pm-card.is-active {box-shadow:0 2px 0 #b0bce4,0 4px 0 #68769e,0 6px 0 #344174,0 12px 38px -8px #030513cc,0 0 28px #264eeb33}
-.pm-card .pm-photo img {object-position:center}
-.pm-card[data-sector="fashion-apparel"] img {object-position:65% 15%}
-.pm-card[data-sector="immigration"] img {object-position:58% 57%}
 .pm-spine {
   position:absolute;inset:0;display:flex;flex-direction:column;
   align-items:center;justify-content:space-between;
@@ -213,4 +198,63 @@ body.project-detail.pm-detail main {background:linear-gradient(180deg,#010e80 0,
   .pm-face h3 {font-size:8.15vw}
   .pm-position span:nth-child(2) {font-size:.85rem}
   .pm-controls {gap:.25rem}
+}
+
+/* Typeset campaign illustrations, shared by the books and their chapter covers. */
+.pm-art {
+  position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none;
+  background:radial-gradient(ellipse at 79% 56%,#174dea 0%,#0b2498 38%,transparent 78%),
+    linear-gradient(142deg,#071554,#020825 88%);
+}
+.pm-art::before {
+  content:"";position:absolute;inset:0;opacity:.24;
+  background:radial-gradient(#90b8ff 0.7px,transparent 1px) 0 0 / 12px 12px;
+  mask-image:linear-gradient(115deg,transparent 18%,#000);
+}
+.pm-art img {
+  position:absolute;width:55%;height:100%;right:2%;top:0;display:block;object-fit:contain;
+  filter:drop-shadow(0 0 10px #74caff55);
+}
+.pm-card .pm-art img {
+  width:51%;height:67%;top:18%;right:1%;
+  transform:translateY(calc(var(--lift,0px) * .35));transition:transform .32s ease,opacity .3s;
+}
+.pm-card .pm-art::after {
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(0deg,#020825e6,transparent 28%);
+}
+.pm-card .pm-trace,.pm-cover .pm-trace {display:none}
+.pm-card .pm-measure {max-width:17ch}
+.pm-story .pm-cover {
+  display:grid;grid-template-columns:54% 1fr;gap:1.7rem;align-content:center;
+}
+.pm-story .pm-cover .pm-hero {max-width:100%;grid-column:1}
+.pm-story .pm-cover .pm-hero h1 {font-size:clamp(2.45rem,4.45vw,4.9rem)}
+.pm-story .pm-cover .pm-cover-stat {grid-column:1;border:0;padding:0;width:100%}
+.pm-story .pm-cover .pm-stat {font-size:clamp(3.65rem,5.55vw,6rem)}
+.pm-story .pm-cover .pm-art img {width:45%;height:90%;top:5%;right:3%}
+@media(min-width:761px){
+  .pm-card:not(.is-active) .pm-art img {width:auto;max-width:none;height:86%;top:7%;right:50%;transform:translateX(50%);opacity:.41}
+  .pm-card .pm-face h3 {font-size:clamp(2rem,3.6vw,4.4rem)}
+  .pm-card[data-sector="fashion-apparel"] h3 {white-space:normal;max-width:48%}
+  .pm-card[data-sector="e-commerce"] h3 {font-size:clamp(1.9rem,3.25vw,3.8rem)}
+}
+@media(max-width:760px) {
+  .pm-grid .pm-card .pm-art img {top:29%;height:47%;width:54%;right:1%}
+  .pm-grid .pm-card .pm-measure {max-width:14ch}
+  .pm-grid .pm-card .pm-stat {font-size:clamp(2.7rem,12vw,4.6rem)}
+  .pm-grid .pm-card .pm-face h3 {font-size:clamp(1.68rem,9.3vw,2.7rem)}
+  .pm-grid .pm-card .pm-art::after {background:linear-gradient(35deg,#01062ad9,transparent 45%),linear-gradient(0deg,#020829c9,transparent 30%)}
+  .pm-story .pm-cover {display:flex;align-items:start;padding:1.65rem 1.4rem;gap:0}
+  .pm-story .pm-cover .pm-hero h1 {font-size:clamp(2rem,8.4vw,3.2rem)}
+  .pm-story .pm-cover .pm-hero>p:last-child {max-width:100%;font-size:.96rem}
+  .pm-story .pm-cover .pm-art img {width:56%;right:1%;top:auto;bottom:9%;height:47%}
+  .pm-story .pm-cover .pm-cover-stat {margin-top:6rem;max-width:45%}
+  .pm-story .pm-cover .pm-stat {font-size:clamp(2.5rem,11vw,4.5rem)}
+  .pm-story .pm-cover .pm-cover-stat>span:nth-child(2) {font-size:1rem}
+  .pm-story .pm-cover .pm-art {background:radial-gradient(ellipse at 81% 68%,#184eee 0%,#0b2498 36%,transparent 74%),linear-gradient(142deg,#071554,#020825)}
+}
+@media(max-width:380px) {
+  .pm-grid .pm-card[data-sector="e-commerce"] .pm-art img {width:49%;right:1.5%}
+  .pm-story .pm-cover .pm-label {text-wrap:balance}
 }
