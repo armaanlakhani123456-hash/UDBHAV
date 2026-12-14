@@ -7,13 +7,18 @@
     const [prev, next] = controls.querySelectorAll('button');
     const [counter, title] = controls.querySelectorAll('.pm-position span');
     const mobile = matchMedia('(max-width:760px)');
-    let active = 0;
+    let active = 0, destination = null;
+    cards.forEach((card, i) => card.style.setProperty('--slot', i));
+    grid.style.setProperty('--books', cards.length);
+    grid.classList.add('pm-ready');
     const format = n => String(n).padStart(2, '0');
     // Measure once per resize. Scrolling only needs the current scroll position.
     let stride = 0, scrollFrame = 0;
     function measure() {
+      destination = null;
+      if (!mobile.matches) return;
       stride = cards[1].offsetLeft - cards[0].offsetLeft;
-      if (mobile.matches) grid.scrollLeft = active * stride;
+      grid.scrollLeft = active * stride;
     }
     measure();
     new ResizeObserver(measure).observe(grid);
@@ -26,13 +31,18 @@
         counter.textContent = format(active+1) + ' / ' + format(cards.length);
         title.textContent = cards[active].querySelector('h3').textContent;
       }
-      if (mobile.matches && scroll) grid.scrollTo({left:active * stride, behavior:'instant'});
+      if (mobile.matches && scroll) {
+        const left = active * stride;
+        if (Math.abs(left - grid.scrollLeft) < 2 && destination === null) return;
+        destination = motion.matches ? active : null;
+        grid.scrollTo({left, behavior: motion.matches ? 'smooth' : 'instant'});
+      }
     }
     prev.addEventListener('click',()=>select(active-1));
     next.addEventListener('click',()=>select(active+1));
     cards.forEach((card,i)=>{
       let firstTap=false;
-      card.addEventListener('pointerenter',e=>{
+      card.addEventListener('pointermove',e=>{
         if (!mobile.matches && e.pointerType==='mouse' && i!==active) select(i);
       });
       card.addEventListener('pointerdown',e=>{
@@ -50,11 +60,21 @@
         cards[(n+cards.length)%cards.length].focus({preventScroll:true});
       });
     });
+    // Keep rapid arrow taps aimed at the requested book during native smooth scrolling.
+    function release() { destination = null; }
+    grid.addEventListener('pointerdown', release, {passive:true});
+    grid.addEventListener('wheel', release, {passive:true});
+    grid.addEventListener('scrollend', release);
     grid.addEventListener('scroll',()=>{
       if (!mobile.matches || scrollFrame || !stride) return;
       scrollFrame = requestAnimationFrame(() => {
         scrollFrame = 0;
-        if (mobile.matches) select(Math.max(0, Math.min(cards.length-1, Math.round(grid.scrollLeft/stride))), false);
+        if (!mobile.matches) return;
+        if (destination !== null) {
+          if (Math.abs(grid.scrollLeft - destination * stride) < 3) release();
+          return;
+        }
+        select(Math.max(0, Math.min(cards.length-1, Math.round(grid.scrollLeft/stride))), false);
       });
     },{passive:true});
 
@@ -68,6 +88,25 @@
       }
     }
     wave.textContent=rows.map(row=>row.join('')).join('\n');
+  }
+
+  // The scan uses the same cached SVG. CSS moves the layers without re-typesetting glyphs.
+  if ('IntersectionObserver' in window) {
+    const visible = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        const area = entry.target;
+        if (entry.isIntersecting && motion.matches) {
+          const icon = area.querySelector('.pm-art img');
+          if (icon && !icon.nextElementSibling) {
+            const scan = icon.cloneNode();
+            scan.className = 'pm-scan';
+            icon.after(scan);
+          }
+        }
+        area.classList.toggle('pm-in-view', entry.isIntersecting);
+      }
+    });
+    document.querySelectorAll('.pm-card, .pm-cover, .pm-ascii').forEach(area => visible.observe(area));
   }
 
   if (motion.matches && 'IntersectionObserver' in window) {
