@@ -51,36 +51,90 @@ window.si=window.si||function(){(window.siq=window.siq||[]).push(arguments)};
 <link rel="stylesheet" href="/assets/portfolio-ui.css"><link rel="stylesheet" href="/assets/site-motion.css"><link rel="canonical" href="https://www.udbhav.co/portfolio/case-studies/automotive/"><meta property="og:type" content="website"><meta property="og:site_name" content="UDBHAV"><meta property="og:url" content="https://www.udbhav.co/portfolio/case-studies/automotive/"><meta property="og:title" content="Automotive — RJ1 Motors &amp; Dubai Luxury Rentals | UDBHAV"><meta property="og:description" content="See how UDBHAV promoted vehicle sales and workshop services for RJ1 Motors in Abbotsford, Canada, and luxury car rentals in Dubai."><meta property="og:image" content="https://www.udbhav.co/assets/social-share.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="UDBHAV — Strategy. Creative. Growth."><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Automotive — RJ1 Motors &amp; Dubai Luxury Rentals | UDBHAV"><meta name="twitter:description" content="See how UDBHAV promoted vehicle sales and workshop services for RJ1 Motors in Abbotsford, Canada, and luxury car rentals in Dubai."><meta name="twitter:image" content="https://www.udbhav.co/assets/social-share.png"><link rel="stylesheet" href="/assets/project-collections.css?v=type3"><link rel="stylesheet" href="/assets/campaigns.css?v=shelf6"><script defer src="/assets/campaigns.js?v=shelf6"></script><link rel="stylesheet" href="/assets/industry-stories.css">
 <script defer src="/assets/industry-stories.js"></script>
 <style>
-.rj-films{display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,40%);gap:clamp(1.75rem,5vw,5rem);align-items:center;border-top:1px solid var(--rule);padding-block:clamp(2rem,4vw,4.5rem)}
-.pm-story .rj-films h3{font-size:clamp(2rem,3.4vw,3.75rem);letter-spacing:-.05em;line-height:1.04;margin:.4em 0;text-wrap:balance}
-.rj-films .rj-intro{font-size:clamp(1rem,1.23vw,1.25rem);line-height:1.5;color:var(--copy)}
-.rj-list{margin-top:1.5rem;border-bottom:1px solid var(--rule)}
-.rj-list>div{border-top:1px solid var(--rule);display:flex;align-items:center;gap:.35rem}
-.rj-list button,.rj-list a{background:none!important;border:0;box-shadow:none;padding:0;display:flex;align-items:center;color:#282322!important;font:inherit;cursor:pointer}
-.rj-list button{gap:clamp(.65rem,1.4vw,1.6rem);border-radius:0;flex:1;min-width:0;text-align:left;padding-block:1rem;font-size:clamp(1.04rem,1.43vw,1.55rem);line-height:1.2;letter-spacing:-.026em}
-.rj-list time{font:400 .8rem/1.2 ui-monospace,monospace;text-transform:uppercase;color:#695e5e;white-space:nowrap}
-.rj-list button::before{display:grid;place-items:center;content:"▶";font:400 .78rem/1 system-ui;flex:none;width:2.35rem;height:2.35rem;border-radius:50%;border:1px solid #b4aaa9}
-.rj-list button[aria-current]::before{color:white;background:var(--accent);border-color:var(--accent)}
-.rj-list button[aria-current],.rj-list a:hover{color:var(--accent)!important}
-.rj-list a{width:44px;height:44px;justify-content:center;font-size:1.35rem}
-@media(hover:hover){.rj-list button:not([aria-current]):hover::before{border-color:var(--accent);background:#f4ebe9}}
-.rj-screen{container-type:inline-size;padding:1.2rem;scroll-margin-block:1rem;background:#f5f4f2;border-radius:1.3rem;text-align:center}
-.rj-screen iframe{border:0;margin:auto;background:white;width:100%;max-width:356px;height:clamp(601px,calc(46vw + 164px),670px);display:block;border-radius:.65rem}
-.rj-screen a{display:inline-block;font-size:1rem;margin-top:1rem;color:var(--accent);text-decoration:underline;text-underline-offset:4px}
-.rj-screen[hidden],.rj-list button[hidden]{display:none}
+/* RJ1 uses the same light and dark sections as the other industry stories. */
+#rj1-motors .chapter-title{
+  --accent:var(--pm-blue);
+  position:relative;isolation:isolate;overflow:hidden;
+  background:radial-gradient(ellipse at 73% 115%,#2050de,transparent 57%),var(--pm-wash);
+}
+#rj1-motors .chapter-title img{width:clamp(6rem,15vw,13rem);flex-shrink:0}
+.rj-wave{
+  position:absolute;inset:0 8% 0 auto;width:64%;height:100%;z-index:-1;
+  overflow:hidden;pointer-events:none;fill:#adceff;opacity:.56;
+  mask-image:linear-gradient(90deg,transparent,#000 40%,#000 55%,transparent 87%);
+}
+@media(prefers-reduced-motion:no-preference){
+  .rj-wave{animation:rj-wave 9s ease-in-out infinite alternate}
+  @keyframes rj-wave{from{translate:-3% 4%}to{translate:3% -4%}}
+}
+.rj-films{
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,40%);
+  gap:clamp(1.75rem,5vw,5rem);align-items:center;padding-block:clamp(2.5rem,4.5vw,5rem)
+}
+.pm-story .rj-films h3{font:400 clamp(2rem,3.4vw,3.75rem)/1.06 var(--font);letter-spacing:-.05em;margin:.4em 0;text-wrap:balance}
+.rj-films .rj-intro{font:400 clamp(1.04rem,1.24vw,1.27rem)/1.53 var(--font);letter-spacing:-.013em;color:var(--copy)}
+.rj-list{margin-top:1.75rem;border-bottom:1px solid var(--rule)}
+.rj-list>div{border-top:1px solid var(--rule);display:flex;align-items:center;gap:.35rem;position:relative}
+.rj-list :is(button,a){
+  display:flex;align-items:center;min-height:46px;
+  font:400 clamp(1.04rem,1.4vw,1.5rem)/1.22 var(--font);
+  color:inherit;letter-spacing:-.025em;padding:.85rem 0;transition:color var(--duration)
+}
+.rj-list button{
+  background:none!important;border:0;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;
+  flex:1;min-width:0;text-align:left;cursor:pointer;border-radius:0;gap:clamp(.65rem,1.25vw,1.4rem)
+}
+.rj-list time{font:400 .78rem/1.2 var(--font);letter-spacing:.07em;text-transform:uppercase;color:var(--copy);white-space:nowrap}
+.rj-list button::before{
+  content:"";flex:none;width:2.35rem;height:2.35rem;border-radius:50%;
+  border:1px solid #b9d4ff70;background:linear-gradient(145deg,#ffffff20,#ffffff04);
+  box-shadow:inset 0 1px 0 #ffffff21;transition:background-color var(--duration)
+}
+.rj-list button::after{
+  content:"";position:absolute;left:.94rem;top:50%;transform:translateY(-50%);
+  width:.62rem;height:.75rem;clip-path:polygon(0 0,100% 50%,0 100%);background:currentColor
+}
+.rj-list button[aria-current]::before{background:#fff;border-color:white}
+.rj-list button[aria-current]::after{background:var(--blue)}
+.rj-list button[aria-current],.rj-list a:hover{color:var(--accent)}
+.rj-list a{gap:1rem}
+.rj-list button+a{flex:none;width:44px;justify-content:center;color:var(--copy);font-size:1.4rem}
+@media(hover:hover){.rj-list button:not([aria-current]):hover::before{background-color:#ffffff26}}
+.rj-screen{
+  container-type:inline-size;padding:1.2rem;scroll-margin-block:1rem;
+  border-radius:1.3rem;border:1px solid #afccff52;text-align:center;
+  background:linear-gradient(140deg,#d5e4ff24,#fff1 55%,#678aff24);
+  box-shadow:inset 0 1px 0 #ffffff2b,0 18px 50px #01072235
+}
+.rj-screen iframe{border:0;margin:auto;background:white;width:100%;max-width:356px;height:clamp(601px,calc(46vw + 164px),670px);display:block;border-radius:.7rem}
+.rj-screen a{
+  display:inline-flex;align-items:center;justify-content:center;gap:1rem;
+  font-size:1rem;margin-top:1rem;min-height:46px;padding:.75rem 1.3rem;
+  border-radius:30px;background:white;color:var(--blue);transition:background-color var(--duration)
+}
+.rj-screen a:hover{background:#d3e3ff}
+.rj-screen[hidden]{display:none}
 @media(max-width:980px){
- .rj-list time{display:none}
- .rj-screen{padding:.9rem}
+  .rj-list time{display:none}
+  .rj-screen{padding:.9rem}
 }
 @media(max-width:760px){
- .rj-films{grid-template-columns:minmax(0,1fr)}
- .rj-screen{padding:.7rem}
- .rj-screen iframe{height:clamp(555px,calc(114vw + 193px),670px)}
- .rj-list button{padding-block:.68rem}
+  .rj-films{grid-template-columns:minmax(0,1fr)}
+  .rj-screen{padding:.7rem}
+  .rj-screen iframe{height:clamp(555px,calc(114vw + 193px),670px)}
+  .rj-list button{padding-block:.68rem}
+  .rj-wave{opacity:.35;right:0}
+}
+@media(max-width:560px){
+  #rj1-motors .chapter-title{flex-wrap:nowrap;align-items:center;gap:.6rem;padding:1.65rem 1.25rem}
+  #rj1-motors .chapter-title img{width:26%}
+  #rj1-motors .chapter-title h2{font-size:clamp(1.85rem,8.4vw,2.6rem)}
+  #rj1-motors .chapter-title .field-tag{font-size:.68rem}
+  .rj-wave{right:0;width:42%;height:70%;top:22%;opacity:.25}
 }
 @media(max-width:370px){
- .rj-screen{padding-inline:0}
- .rj-screen iframe{height:635px}
+  .rj-screen{padding:.5rem}
+  .rj-screen iframe{height:635px}
 }
 @supports (width:1cqw){.rj-screen iframe{height:clamp(560px,calc(125cqw + 225px),680px)}}
 .rental-meter{margin-top:2rem;color:var(--accent)}
@@ -93,26 +147,22 @@ window.si=window.si||function(){(window.siq=window.siq||[]).push(arguments)};
 .auto-chapter .chapter-title{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-top:var(--pm-space);padding:clamp(1.5rem,3.7vw,4rem);border-radius:1.2rem;background:#242527;color:white;--accent:#d5d6da}
 .auto-chapter .chapter-title h2{font:400 clamp(2.5rem,5vw,5.8rem)/1.05 var(--font);letter-spacing:-.055em;margin-top:.25em}
 .chapter-title img{width:clamp(8rem,15vw,13rem);height:auto;flex:none}
-#rj1-motors .chapter-title{background:radial-gradient(ellipse at 90% 150%,#702b2e,transparent 56%),linear-gradient(105deg,#1b1c1e,#303033)}
 #dubai-rentals .chapter-title{background:linear-gradient(105deg,#1f3034,#37484a)}
 .chapter-title nav{display:flex;gap:.55rem 1.5rem;flex-wrap:wrap}
 .chapter-title a{display:inline-flex;align-items:center;gap:.65rem;padding-block:.55rem;border-bottom:1px solid #fff6;color:inherit;font-size:1rem}
 .chapter-title a::after{content:"↓"}
 .chapter-title a:hover{border-color:currentColor}
-#rj1-motors{--accent:#862d34;--rule:#37212630;--copy:#46444a}
 #rj1-motors .field-part{padding-block:clamp(2.5rem,4vw,4.5rem)}
 #rj1-motors .field-part>div{min-width:0}
 #rj1-motors .field-chart td:last-child{width:33%}
-#rj1-motors .field-chart i{background:#99383e;height:2px}
 #rj1-motors .field-chart tfoot{color:var(--accent)}
 #rj1-motors .field-chart tfoot :is(th,td){border:0}
 #rj1-motors .field-chart th:first-child{padding-right:.25rem}
 #rj1-motors .field-chart td{white-space:nowrap}
 .pm-story .rj-value{display:block;line-height:1;letter-spacing:-.067em;font-size:clamp(4.25rem,7.9vw,8rem);color:var(--accent);margin:.2em 0 .08em;font-weight:400}
 .pm-story .rj-outcome h3{font-size:clamp(1.3rem,1.96vw,2rem)}
-.rj-season{border-block:1px solid var(--rule);background:#f8f6f2}
+.rj-season{border-bottom:1px solid var(--rule)}
 #rj1-motors .rj-season h3{margin-bottom:.45em}
-#rj1-motors .rj-season .field-part{padding:clamp(1.5rem,3.4vw,3.5rem)}
 #rj1-motors .rj-report{border-block:1px solid var(--rule)}
 #rj1-motors .rj-report .field-tag{margin-bottom:1.2rem}
 @media(max-width:950px){
@@ -122,7 +172,6 @@ window.si=window.si||function(){(window.siq=window.siq||[]).push(arguments)};
 @media(max-width:560px){
  .auto-chapter .chapter-title{padding:1.45rem;align-items:flex-start}
  .chapter-title img{width:6.2rem}
- #rj1-motors .chapter-title h2{font-size:clamp(1.95rem,8.5vw,2.6rem)}
  .chapter-title nav{gap:.35rem .85rem}
  .chapter-title a{font-size:.92rem}
  #rj1-motors .field-chart{font-size:.9rem}
@@ -151,9 +200,18 @@ window.si=window.si||function(){(window.siq=window.siq||[]).push(arguments)};
     <a href="#rj1-motors"><span>01</span>RJ1 Motors · Canada</a>
     <a href="#dubai-rentals"><span>02</span>Luxury Car Rentals · Dubai</a>
   </nav>
-  <section id="rj1-motors" class="auto-chapter" aria-labelledby="rj-title">
+ </div>
+ <section id="rj1-motors" class="auto-chapter" aria-labelledby="rj-title">
+  <div class="pm-shell">
    <header class="chapter-title">
     <div><p class="field-tag">01 / Abbotsford, British Columbia</p><h2 id="rj-title">RJ1 Motors</h2></div>
+    <svg class="rj-wave" viewBox="0 0 800 240" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+     <defs>
+      <path id="rj-curve" d="M48 160 C220 241 245 -35 507 89 S665 102 747 89"/>
+      <text id="rj-line" font-family="monospace" font-size="12" letter-spacing="1"><textPath href="#rj-curve"> ···//++::..++///:: ···//++::..++///:: ···//++::..++///:: ···//++::..++///:: ···//++::..++///::</textPath></text>
+     </defs>
+     <g><use href="#rj-line" x="28" y="-36"/><use href="#rj-line" x="21" y="-27"/><use href="#rj-line" x="14" y="-18"/><use href="#rj-line" x="7" y="-9"/><use href="#rj-line" x="0" y="0"/><use href="#rj-line" x="-7" y="9"/><use href="#rj-line" x="-14" y="18"/><use href="#rj-line" x="-21" y="27"/><use href="#rj-line" x="-28" y="36"/><use href="#rj-line" x="-35" y="45"/><use href="#rj-line" x="-42" y="54"/></g>
+    </svg>
     <img src="/portfolio/assets/campaigns/rj1-motors.png" width="693" height="431" alt="">
    </header>
    <div class="field-part">
@@ -175,12 +233,14 @@ window.si=window.si||function(){(window.siq=window.siq||[]).push(arguments)};
      <p class="field-note">These monthly estimates include paid and organic enquiries. Workshop figures cover servicing, repairs and detailing. The 40 customers attributed to marketing are included in the workshop total.</p>
     </div>
    </div>
-   <section class="rj-films" aria-labelledby="rj-films-title">
+  </div>
+  <div class="field-night">
+   <section class="pm-shell rj-films" aria-labelledby="rj-films-title">
     <div>
      <p class="field-tag">Selected Reels / November 2026</p>
      <h3 id="rj-films-title">On the Lot With RJ1 Motors</h3>
      <p class="rj-intro">RJ1 filmed new arrivals on a phone. We turned the footage into short walkthroughs and edited presenter-led videos answering questions drivers ask before buying or booking a repair.</p>
-     <div class="rj-list">
+     <div class="rj-list" role="group" aria-label="Select a reel">
       <div><a aria-label="Open How Much Does Mileage Matter? on Instagram" target="_blank" rel="noopener noreferrer" href="https://www.instagram.com/p/DgQkIeCJnm_/"><time datetime="2026-11-27">27 Nov</time><span>How Much Does Mileage Matter?</span></a></div>
       <div><a aria-label="Open Choosing a Drivetrain for Winter on Instagram" target="_blank" rel="noopener noreferrer" href="https://www.instagram.com/p/DgDbjKWpXEJ/"><time datetime="2026-11-22">22 Nov</time><span>Choosing a Drivetrain for Winter</span></a></div>
       <div><a aria-label="Open Engine &amp; Transmission Replacement on Instagram" target="_blank" rel="noopener noreferrer" href="https://www.instagram.com/p/Df204O5JwRh/"><time datetime="2026-11-17">17 Nov</time><span>Engine &amp; Transmission Replacement</span></a></div>
@@ -230,6 +290,8 @@ window.si=window.si||function(){(window.siq=window.siq||[]).push(arguments)};
  choose(links[0],false);
 })();
    </script>
+  </div>
+  <div class="pm-shell">
    <div class="rj-season">
     <div class="field-part">
      <div>
@@ -283,7 +345,9 @@ window.si=window.si||function(){(window.siq=window.siq||[]).push(arguments)};
      <p>RJ1 set a monthly budget of CAD 1,000–2,000, with 95% allocated to Meta and 5% to TikTok. We started small in August to compare local demand for air conditioning recharges, ceramic tinting and car washes. The table shows actual reported Meta spend.</p>
     </div>
    </div>
-  </section>
+  </div>
+ </section>
+ <div class="pm-shell">
   <div class="auto-chapter" id="dubai-rentals">
    <div class="chapter-title"><div><p class="field-tag">02 / Dubai, UAE</p><h2>Luxury Car Rentals</h2></div>
     <nav aria-label="Dubai rental case study"><a href="#bookings">First 30 Days</a><a href="#fleet">Fleet Strategy</a><a href="#summer">Summer Planning</a></nav>
