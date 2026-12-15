@@ -113,11 +113,28 @@ body.project-detail.pm-detail main {background:linear-gradient(180deg,#010e80 0,
 }
 @media(prefers-reduced-motion:reduce){:is(.pm-index,.pm-story) * {transition:none!important;animation:none!important}}
 
-/* One open volume, three readable spines. */
+/* Each desktop row opens one book. Mobile combines all books in one track. */
 .pm-grid {
   --gutter:clamp(8px,1.05vw,18px);
-  display:flex;gap:var(--gutter);margin-top:2rem;isolation:isolate;
-  height:clamp(405px,35.7vw,570px);position:relative;
+  display:grid;gap:var(--gutter);margin-top:2rem;isolation:isolate;position:relative;
+}
+.pm-row {position:relative;display:flex;gap:var(--gutter);min-width:0;height:clamp(338px,28vw,450px)}
+.pm-preview {padding-top:var(--pm-space)}
+.pm-preview .pm-calc:not([hidden]) {border-top:none;padding-top:0}
+@media(min-width:761px) {
+  .pm-index .pm-controls {display:none}
+  .pm-index .pm-grid {margin-bottom:clamp(2.4rem,4vw,4rem)}
+  .pm-index .pm-face {padding:clamp(1.4rem,2vw,2.5rem) clamp(1.6rem,3vw,3.4rem)}
+  .pm-index .pm-kpi {margin:.5rem 0 1rem}
+  .pm-index .pm-stat {font-size:clamp(3.15rem,5.2vw,5.8rem)}
+  .pm-index .pm-face h3 {margin-top:.22em}
+  .pm-index .pm-spine span:nth-child(2) {font-size:clamp(1.3rem,2vw,2.1rem)}
+  .pm-index .pm-art img {height:72%;top:12%}
+  .pm-index .pm-card .pm-bottom {padding-top:.7rem}
+}
+@media(max-width:760px) {
+  .pm-row {display:contents}
+  .pm-index .pm-grid {display:flex}
 }
 .pm-card {
   position:relative;display:block;isolation:isolate;flex:1 1 0;min-width:0;
@@ -263,9 +280,9 @@ body.project-detail.pm-detail main {background:linear-gradient(180deg,#010e80 0,
 @supports (width:1cqw) {
   @media (min-width:761px) {
     .pm-index {overflow:clip}
-    .pm-grid.pm-ready {
+    .pm-grid.pm-ready .pm-row {
       container-type:inline-size;
-      --ratio:4.4;
+      --ratio:3.5;
       --spine:calc((100cqw - (var(--books) - 1) * var(--gutter)) / (var(--books) - 1 + var(--ratio)));
       --open:calc(var(--spine) * var(--ratio));
       --travel:calc(var(--open) - var(--spine));
@@ -300,7 +317,7 @@ body.project-detail.pm-detail main {background:linear-gradient(180deg,#010e80 0,
     }
   }
   @media (min-width:761px) and (max-width:1000px) {
-    .pm-grid.pm-ready {--ratio:5}
+    .pm-grid.pm-ready .pm-row {--ratio:4}
   }
 }
 .pm-art .pm-scan {display:none}
@@ -309,6 +326,9 @@ body.project-detail.pm-detail main {background:linear-gradient(180deg,#010e80 0,
   .pm-in-view[data-sector="immigration"] {--drift:pm-flight 3.4s ease-in-out infinite alternate}
   .pm-in-view[data-sector="fashion-apparel"] {--drift:pm-sway 3.1s ease-in-out infinite alternate}
   .pm-in-view[data-sector="e-commerce"] {--drift:pm-parcel 3s ease-in-out infinite alternate}
+  .pm-in-view[data-sector="interior-design"] {--drift:pm-float 3.5s ease-in-out infinite alternate}
+  .pm-in-view[data-sector="automotive"] {--drift:pm-drive 3.3s ease-in-out infinite alternate}
+  @keyframes pm-drive {from{scale:.94;translate:0 -1%}to{scale:1.04;translate:0 2%}}
   .pm-in-view .pm-art img {animation:var(--drift)}
   .pm-in-view .pm-art .pm-scan {
     display:block;filter:brightness(1.9) drop-shadow(0 0 3px #89ddff);
