@@ -3,28 +3,14 @@
   const grid = document.querySelector('.pm-grid');
   if (grid) {
     const cards = [...grid.querySelectorAll('.pm-card')];
-    const shelves = [...grid.querySelectorAll('.pm-row')];
+    const row = grid.querySelector('.pm-row');
     const controls = document.querySelector('.pm-controls');
     const [prev, next] = controls.querySelectorAll('button');
     const [counter, title] = controls.querySelectorAll('.pm-position span');
     const mobile = matchMedia('(max-width:760px)');
     let active = 0, destination = null;
-    for (const row of shelves) {
-      row.style.setProperty('--books', row.children.length);
-      [...row.children].forEach((card, i) => card.style.setProperty('--slot', i));
-    }
-    // Desktop books open independently in each row. Mobile has one scroll track.
-    function syncRows() {
-      if (mobile.matches) {
-        cards.forEach((card,i) => card.classList.toggle('is-active', i === active));
-      } else {
-        for (const row of shelves) {
-          if (!row.querySelector('.is-active')) row.firstElementChild.classList.add('is-active');
-        }
-      }
-    }
-    syncRows();
-    mobile.addEventListener('change', syncRows);
+    row.style.setProperty('--books', cards.length);
+    cards.forEach((card, i) => card.style.setProperty('--slot', i));
     grid.classList.add('pm-ready');
     const format = n => String(n).padStart(2, '0');
     // Measure once per resize. Scrolling only needs the current scroll position.
@@ -40,8 +26,7 @@
     function select(index, scroll = true) {
       const target = (index + cards.length) % cards.length;
       if (active !== target) {
-        const previous = mobile.matches ? cards[active] : cards[target].parentElement.querySelector('.is-active');
-        previous?.classList.remove('is-active');
+        cards[active].classList.remove('is-active');
         active = target;
         cards[active].classList.add('is-active');
         counter.textContent = format(active+1) + ' / ' + format(cards.length);
@@ -70,13 +55,6 @@
       });
       card.addEventListener('focus',()=>select(i));
       card.addEventListener('keydown',e=>{
-        if (!mobile.matches && ['ArrowUp','ArrowDown'].includes(e.key)) {
-          const sibling = e.key==='ArrowUp' ? card.parentElement.previousElementSibling : card.parentElement.nextElementSibling;
-          if (!sibling) return;
-          e.preventDefault();
-          sibling.children[i % card.parentElement.children.length]?.focus();
-          return;
-        }
         if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;
         e.preventDefault();
         const n=e.key==='Home'?0:e.key==='End'?cards.length-1:i+(e.key==='ArrowRight'?1:-1);
